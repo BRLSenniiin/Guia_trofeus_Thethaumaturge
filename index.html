@@ -251,6 +251,14 @@
         margin-bottom: -1px;
         white-space: nowrap;
       }
+      .ico {
+        width: 1.25em;
+        height: 1.25em;
+        vertical-align: -0.28em;
+        margin-right: 6px;
+        filter: sepia(1) saturate(2.6) hue-rotate(-12deg);
+        mix-blend-mode: screen;
+      }
       .tab-btn.active {
         border-bottom-color: var(--gold);
         color: var(--goldLt);
@@ -838,97 +846,228 @@
         font-style: italic;
       }
 
-      /* ── TIPS / BUILD ── */
-      .tips-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-        gap: 10px;
+      /* ── DICAS (novo visual) ── */
+      .dk-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .dk-pill {
+        background: var(--bgCard);
+        border: 1px solid var(--border);
+        color: var(--textDim);
+        font-family: 'Cinzel', serif;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 9px 14px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .dk-pill:hover {
+        color: var(--goldLt);
+        border-color: var(--borderGold);
+      }
+      .dk-pill.active {
+        color: var(--goldLt);
+        border-color: var(--gold);
+        background: rgba(201, 146, 42, 0.1);
+      }
+      .dk-intro {
+        font-family: 'Crimson Text', serif;
+        font-size: 14px;
+        font-style: italic;
+        color: var(--textDim);
+        line-height: 1.8;
+        border-left: 3px solid var(--gold);
+        padding: 4px 0 4px 14px;
         margin-bottom: 20px;
       }
-      .tip-card {
+      .dk-h {
+        font-family: 'Cinzel', serif;
+        font-size: 11px;
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin: 22px 0 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .dk-h::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, var(--borderGold), transparent);
+      }
+      .dk-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 10px;
+      }
+      .dk-card {
         background: var(--bgCard);
         border: 1px solid var(--border);
         border-top: 2px solid var(--borderGold);
-        padding: 16px;
-        display: flex;
-        gap: 12px;
+        padding: 14px 16px;
       }
-      .tip-icon {
-        font-size: 24px;
-        flex-shrink: 0;
+      .dk-tag {
+        display: inline-block;
+        font-family: 'Cinzel', serif;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        border: 1px solid;
+        padding: 1px 6px;
+        margin-bottom: 6px;
       }
-      .tip-title {
+      .dk-card-t {
+        font-family: 'Cinzel', serif;
+        font-size: 12px;
+        color: var(--goldLt);
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .dk-card-d {
+        font-family: 'Crimson Text', serif;
+        font-size: 13px;
+        color: var(--textDim);
+        line-height: 1.75;
+      }
+      .dk-card-d strong,
+      .dk-cell strong {
+        color: var(--sepiaLt);
+      }
+      .dk-table {
+        border: 1px solid var(--border);
+        background: var(--bgCard);
+      }
+      .dk-thead,
+      .dk-row {
+        display: grid;
+        gap: 14px;
+        padding: 10px 14px;
+      }
+      .dk-thead {
+        font-family: 'Cinzel', serif;
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: rgba(201, 146, 42, 0.08);
+        border-bottom: 1px solid var(--borderGold);
+      }
+      .dk-row {
+        font-family: 'Crimson Text', serif;
+        font-size: 13px;
+        color: var(--textDim);
+        line-height: 1.65;
+        border-bottom: 1px solid var(--border);
+      }
+      .dk-row:last-child {
+        border-bottom: none;
+      }
+      .dk-cell em {
+        color: var(--textMuted);
+        font-size: 11px;
+      }
+      .dk-callout {
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--gold);
+        padding: 14px 16px;
+        margin-top: 14px;
+        background: rgba(201, 146, 42, 0.05);
+      }
+      .dk-callout.dk-warn {
+        border-left-color: var(--crimson);
+        background: rgba(155, 28, 46, 0.07);
+      }
+      .dk-callout.dk-info {
+        border-left-color: var(--teal);
+        background: rgba(42, 122, 106, 0.07);
+      }
+      .dk-callout-t {
         font-family: 'Cinzel', serif;
         font-size: 11px;
+        letter-spacing: 1.5px;
         color: var(--goldLt);
-        margin-bottom: 6px;
-        letter-spacing: 1px;
+        margin-bottom: 5px;
       }
-      .tip-body {
+      .dk-callout-d {
+        font-family: 'Crimson Text', serif;
+        font-size: 13px;
+        color: var(--textDim);
+        line-height: 1.75;
+      }
+      .dk-note {
+        margin-top: 12px;
+        font-size: 11px;
+        color: var(--textMuted);
+        font-style: italic;
+      }
+      .dk-steps {
+        border-left: 1px solid var(--borderGold);
+        margin-left: 12px;
+      }
+      .dk-step {
+        display: flex;
+        gap: 14px;
+        padding: 10px 0 10px 18px;
+        position: relative;
+      }
+      .dk-step-n {
+        position: absolute;
+        left: -13px;
+        top: 10px;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        background: var(--bgCard);
+        border: 1px solid var(--gold);
+        color: var(--goldLt);
+        font-family: 'Cinzel', serif;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dk-step-t {
+        font-family: 'Cinzel', serif;
+        font-size: 12px;
+        color: var(--tealLt);
+        letter-spacing: 1px;
+        margin: 0 0 3px 18px;
+      }
+      .dk-step-d {
+        font-family: 'Crimson Text', serif;
         font-size: 13px;
         color: var(--textDim);
         line-height: 1.8;
+        margin-left: 18px;
       }
-      .tip-body strong {
-        color: var(--sepia);
-      }
-
-      .sal-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-        gap: 8px;
-        margin-bottom: 20px;
-      }
-      .sal-card {
-        background: var(--bgCard);
-        border: 1px solid var(--border);
-        padding: 14px;
-        text-align: center;
-      }
-      .sal-name {
-        font-family: 'Cinzel', serif;
-        font-size: 11px;
+      .dk-save {
         color: var(--goldLt);
-        margin-bottom: 4px;
       }
-      .sal-type {
-        font-size: 10px;
-        color: var(--textDim);
-        margin-bottom: 6px;
-      }
-      .sal-ability {
-        font-size: 12px;
-        color: var(--text);
-        line-height: 1.6;
-      }
-
-      /* Sal-card com borda de prioridade */
-      .sal-card.sal-main {
-        border-top: 2px solid var(--teal);
-      }
-      .sal-card.sal-opt {
-        border-top: 2px solid var(--gold);
-      }
-      .sal-card.sal-excl {
-        border-top: 2px solid var(--crimson);
-      }
-
-      .karma-row {
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-      }
-      .karma-row:last-child {
-        border-bottom: none;
-      }
-      .karma-ch {
-        font-size: 12px;
-        color: var(--textDim);
-      }
-      .karma-ch strong {
-        color: var(--sepiaLt);
+      @media (max-width: 700px) {
+        .dk-thead {
+          display: none;
+        }
+        .dk-row {
+          grid-template-columns: 1fr !important;
+          gap: 6px;
+        }
+        .dk-cell::before {
+          content: attr(data-l) ': ';
+          font-family: 'Cinzel', serif;
+          font-size: 9px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: var(--gold);
+        }
+        .dk-cell:first-child::before {
+          content: '';
+        }
       }
 
       /* ── FOOTER ── */
@@ -959,12 +1098,6 @@
         .perd-grid {
           grid-template-columns: 1fr;
         }
-        .tips-grid {
-          grid-template-columns: 1fr;
-        }
-        .sal-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
         .hdr-title {
           letter-spacing: 1px;
         }
@@ -992,13 +1125,13 @@
 
       <!-- TABS -->
       <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('overview', this)">✦ Visão Geral</button>
-        <button class="tab-btn" onclick="showTab('mundos', this)">Mundos</button>
-        <button class="tab-btn" onclick="showTab('roteiro', this)">📜 História</button>
-        <button class="tab-btn" onclick="showTab('coletaveis', this)">🗃 Colecionáveis</button>
-        <button class="tab-btn" onclick="showTab('trofeus', this)">🏅 Troféus</button>
-        <button class="tab-btn" onclick="showTab('perdiveis', this)">⚠ Perdíveis</button>
-        <button class="tab-btn" onclick="showTab('dicas', this)">⚗ Dicas & Build</button>
+        <button class="tab-btn active" onclick="showTab('overview', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/third-eye.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Visão Geral</button>
+        <button class="tab-btn" onclick="showTab('mundos', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/world.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Mundos</button>
+        <button class="tab-btn" onclick="showTab('roteiro', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/scroll-unfurled.svg" alt="" loading="lazy" referrerpolicy="no-referrer">História</button>
+        <button class="tab-btn" onclick="showTab('coletaveis', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/open-treasure-chest.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Colecionáveis</button>
+        <button class="tab-btn" onclick="showTab('trofeus', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/trophy.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Troféus</button>
+        <button class="tab-btn" onclick="showTab('perdiveis', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/hourglass.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Perdíveis</button>
+        <button class="tab-btn" onclick="showTab('dicas', this)"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/bubbling-flask.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Dicas & Build</button>
       </div>
 
       <!-- ══ OVERVIEW ══ -->
@@ -1127,7 +1260,7 @@
               <div style="font-size: 18px; margin-bottom: 5px">🎵</div>
               <div style="font-family: 'Cinzel', serif; font-size: 11px; color: #d44060; margin-bottom: 3px">Gramofones</div>
               <div style="font-family: 'Cinzel', serif; font-size: 20px; color: #9b1c2e; font-weight: 700">8</div>
-              <div style="font-size: 11px; color: var(--textDim); margin-top: 3px">3 com acesso restrito</div>
+              <div style="font-size: 11px; color: var(--textDim); margin-top: 3px">4 com janela única</div>
             </div>
             <div style="background: var(--bgDeep); border: 1px solid var(--border); border-left: 2px solid #7a4580; padding: 12px">
               <div style="font-size: 18px; margin-bottom: 5px">📸</div>
@@ -1216,12 +1349,18 @@
         <!-- Legenda de Gravidade -->
         <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; align-items: center">
           <span style="font-family: 'Cinzel', serif; font-size: 9px; color: var(--textDim); letter-spacing: 2px; text-transform: uppercase">Nível:</span>
-          <button class="filter-btn active" onclick="filterPerdiveis('all', this)" id="pf-all">Todos (27)</button>
-          <button class="filter-btn" onclick="filterPerdiveis('excl', this)" id="pf-excl" style="border-color: #9b1c2e55; color: #d44060">🔴 Críticos / Exclusivos</button>
-          <button class="filter-btn" onclick="filterPerdiveis('prazo', this)" id="pf-prazo" style="border-color: #c9922a55; color: #e8c068">⏱ Com Prazo</button>
-          <button class="filter-btn" onclick="filterPerdiveis('mecânica', this)" id="pf-mecanica" style="border-color: #8b735555; color: #c4a882">⚙ Mecânica / Jogatina</button>
-          <button class="filter-btn" onclick="filterPerdiveis('colecionavel', this)" id="pf-colecionavel" style="border-color: #2a7a6a55; color: #50b09a">📦 Colecionáveis</button>
-          <button class="filter-btn" onclick="filterPerdiveis('dialogo', this)" id="pf-dialogo" style="border-color: #7a458055; color: #b06abf">💬 Diálogo</button>
+          <button class="filter-btn active" onclick="filterPerdiveis('all', this)" id="pf-all">Todos (29)</button>
+          <button class="filter-btn" onclick="filterPerdiveis('excl', this)" id="pf-excl" style="border-color: #9b1c2e55; color: #d44060"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/skull-crossed-bones.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Críticos / Exclusivos</button>
+          <button class="filter-btn" onclick="filterPerdiveis('prazo', this)" id="pf-prazo" style="border-color: #c9922a55; color: #e8c068"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/hourglass.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Com Prazo</button>
+          <button class="filter-btn" onclick="filterPerdiveis('mecânica', this)" id="pf-mecanica" style="border-color: #8b735555; color: #c4a882"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/gears.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Mecânica / Jogatina</button>
+          <button class="filter-btn" onclick="filterPerdiveis('colecionavel', this)" id="pf-colecionavel" style="border-color: #2a7a6a55; color: #50b09a"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/open-treasure-chest.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Colecionáveis</button>
+          <button class="filter-btn" onclick="filterPerdiveis('dialogo', this)" id="pf-dialogo" style="border-color: #7a458055; color: #b06abf"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/skoll/talk.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Diálogo</button>
+        </div>
+
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 10px; align-items: center">
+          <span style="font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: var(--textMuted); text-transform: uppercase">Ordenar:</span>
+          <button class="filter-btn active" id="ps-ordem" onclick="setPerdSort('ordem', this)">Ordem de perda (início → fim)</button>
+          <button class="filter-btn" id="ps-nivel" onclick="setPerdSort('nivel', this)">Mais críticos primeiro</button>
         </div>
 
         <div class="sec-label" style="margin-top: 6px">
@@ -1239,28 +1378,8 @@
 
       <!-- ══ DICAS & BUILD ══ -->
       <div class="panel" id="panel-dicas">
-        <!-- Bloco: Roteiro de 1 Jogatina -->
-        <div style="background: rgba(42, 122, 106, 0.06); border: 1px solid rgba(80, 176, 154, 0.2); border-left: 3px solid var(--teal); padding: 18px; margin-bottom: 18px">
-          <div class="sec-label" style="margin-bottom: 10px">✦ Roteiro Resumido — Platina em 1 Jogatina (com Saves Estratégicos)</div>
-          <div style="font-size: 13px; color: var(--text); line-height: 2; font-family: 'Crimson Text', serif">
-            <strong style="color: var(--tealLt)">Prólogo:</strong> Use R2 em todos os objetos do apartamento · Capture Bukavac · Termine o prólogo.<br />
-            <strong style="color: var(--tealLt)">Ato I:</strong> Porto Powisle (Arte de Morrer) · Abaurycy (diga que não foi a Powisle) · Preço da Amizade · Ringue de Powisle · Estão Vivos · Função Cognitiva + doughnuts · Cavalos no Céu (captura Morana) · Capture Lelek e Veles.<br />
-            <strong style="color: var(--tealLt)">Ato II:</strong> Praga → Krampus (prazo!) · Sidequests políticas (Hora de Sair + Primeira Plana) · Universidade Volante · Aqui Vamos de Novo · Sem Medo a Nada (Djinn — <span style="color: var(--goldLt)">SAVE ANTES</span>) · Ambições de Argila (<span style="color: var(--goldLt)">SAVE ANTES do Gólem</span>) · Disco de Fadjey em Algo Termina, Algo Começa.<br />
-            <strong style="color: var(--tealLt)">Ato III:</strong> 3 cartazes de Procurado · Czeslaw + Universidade Volante · <span style="color: var(--goldLt)">SAVE ANTES de falar com Upyr na lareira</span> → Use este save para todos os 6 finais.
-          </div>
-        </div>
-
-        <div class="sec-label">Estratégias Essenciais — Não Perca Nenhum Troféu</div>
-        <div class="tips-grid" id="tips-grid"></div>
-
-        <div class="sec-label" style="margin-top: 4px">Salatores — Todos os 7 · Prioridade e Impacto na Platina</div>
-        <div class="sal-grid" id="sal-grid"></div>
-
-        <div style="background: var(--bgCard); border: 1px solid var(--border); padding: 18px; margin-bottom: 20px">
-          <div class="sec-label">Saves Obrigatórios e Decisões Críticas</div>
-          <div style="font-size: 12px; color: var(--textDim); margin-bottom: 12px; font-style: italic">Faça save manual nestes 3 pontos para cobrir todos os troféus exclusivos e os 6 finais sem replay completo:</div>
-          <div id="karma-container"></div>
-        </div>
+        <div class="dk-nav" id="dk-nav"></div>
+        <div id="dk-body"></div>
       </div>
 
       <!-- ══ TROFÉUS ══ -->
@@ -1291,12 +1410,12 @@
         <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; align-items: center">
           <span style="font-family: 'Cinzel', serif; font-size: 9px; color: var(--textDim); letter-spacing: 2px; text-transform: uppercase">Categoria:</span>
           <button class="filter-btn active" onclick="filterColet('all', this)" id="cf-all">Todos</button>
-          <button class="filter-btn" onclick="filterColet('esbocos', this)" id="cf-esbocos" style="border-color: #c9922a55; color: #e8c068">✏️ Esboços (55)</button>
-          <button class="filter-btn" onclick="filterColet('gramofone', this)" id="cf-gramofone" style="border-color: #9b1c2e55; color: #d44060">🎵 Gramofone (8)</button>
-          <button class="filter-btn" onclick="filterColet('fotos', this)" id="cf-fotos" style="border-color: #7a458055; color: #b06abf">📸 Fotos (17)</button>
-          <button class="filter-btn" onclick="filterColet('revistas', this)" id="cf-revistas" style="border-color: #2a7a6a55; color: #50b09a">👔 Revistas (10)</button>
-          <button class="filter-btn" onclick="filterColet('cartazes', this)" id="cf-cartazes" style="border-color: #8b735555; color: #c4a882">📌 Cartazes (3)</button>
-          <button class="filter-btn" onclick="filterColet('escolhas', this)" id="cf-escolhas" style="border-color: #9b1c2e55; color: #d44060">⚖️ Escolhas Críticas</button>
+          <button class="filter-btn" onclick="filterColet('esbocos', this)" id="cf-esbocos" style="border-color: #c9922a55; color: #e8c068"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/quill-ink.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Esboços (55)</button>
+          <button class="filter-btn" onclick="filterColet('gramofone', this)" id="cf-gramofone" style="border-color: #9b1c2e55; color: #d44060"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/musical-notes.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Gramofone (8)</button>
+          <button class="filter-btn" onclick="filterColet('fotos', this)" id="cf-fotos" style="border-color: #7a458055; color: #b06abf"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/photo-camera.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Fotos (17)</button>
+          <button class="filter-btn" onclick="filterColet('revistas', this)" id="cf-revistas" style="border-color: #2a7a6a55; color: #50b09a"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/newspaper.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Revistas (10)</button>
+          <button class="filter-btn" onclick="filterColet('cartazes', this)" id="cf-cartazes" style="border-color: #8b735555; color: #c4a882"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/wanted-reward.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Cartazes (3)</button>
+          <button class="filter-btn" onclick="filterColet('escolhas', this)" id="cf-escolhas" style="border-color: #9b1c2e55; color: #d44060"><img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/direction-signs.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Escolhas Críticas</button>
         </div>
 
         <div class="sec-label" style="margin-top: 8px">
@@ -2679,223 +2798,36 @@
       // ── PERDÍVEIS ──
       // Ordenados pela ordem de perda (início → fim do jogo)
       const PERDIVEIS = [
-        // Ordem cronológica de perda: do início ao fim do jogo
-        {
-          name: "O Retorno do Pai — Cinzas do pai em casa",
-          risk: "MÉDIO · INÍCIO DO ATO I",
-          c: "#8b7355",
-          icon: "⚱️",
-          cat: "prazo",
-          tip: "No começo do Ato I, alguém espera na frente de casa com um bilhete do coveiro (quest 'They're Alive'). Expulse quem profana o túmulo, investigue o cemitério à noite e siga as pistas até a sede do grupo W.A.S. <strong>Faça um quicksave antes de entrar</strong>. Lá, fale com o líder, escolha opções pacíficas, exija um pedido de desculpas com Orgulho e proponha a solução: levar as cinzas do pai para casa. Pegue a urna no mausoléu e leve ao escritório da casa.",
-        },
-        {
-          name: "Amigos em Altos Lugares (Friends in High Places)",
-          risk: "CRÍTICO · ORDEM OBRIGATÓRIA",
-          c: "#9b1c2e",
-          icon: "🤵",
-          cat: "excl",
-          tip: "<strong>Antes de ir a Powiśle</strong>, inicie 'To Dust You Shall Return', salve Svetlana e encontre Abaurycy. Quando ele perguntar se foi a Powiśle, diga NÃO. Depois, ao ser atacado pelos pescadores durante 'Art of Dying', a opção 'Mencionar Abaurycy' aparece. <em>Se for a Powiśle antes de falar com Abaurycy, o troféu fecha permanentemente — não existe recuperação.</em>",
-        },
-        {
-          name: "Clube da Luta — Vencer o ringue de Powiśle",
-          risk: "MÉDIO · MISSÃO DO ATO I",
-          c: "#8b7355",
-          icon: "🥊",
-          cat: "prazo",
-          tip: "Faz parte (opcional) da missão 'To Dust You Shall Return'. Ao acompanhar Ariel ao ringue atrás de Javier, aceite lutar. São 3 lutas e a vida se recupera entre elas. Vença as três.",
-        },
-        {
-          name: "Situação Escorregadia — Captura de Morana",
-          risk: "MUITO ALTO · PRAZO DUPLO",
-          c: "#c9922a",
-          icon: "🌊",
-          cat: "prazo",
-          tip: "Duas quests encadeadas: 'The Art of Dying' + 'Horses in the Sky'. Ambas têm relógio no diário. Requer <strong>Palavra nível 5</strong> para a segunda quest. Complete antes de avançar para o Ato II ou a janela fecha.",
-        },
-        {
-          name: "Negociador — Todos sobrevivem em Horses in the Sky",
-          risk: "MÉDIO · REQUISITO DE DIMENSÃO",
-          c: "#8b7355",
-          icon: "🕊️",
-          cat: "prazo",
-          tip: "Requer <strong>Coração nível 4</strong>. Avise Pelevin do Esconderijo ANTES de entrar. Use Coração 4 na conversa com o assassino. Invista pontos em Coração antes desta quest.",
-        },
-        {
-          name: "Gramofone 1/8 — C. Debussy: Arabesque Nº1 (Dungeon Powiśle)",
-          risk: "CRÍTICO · ÁREA DE FUNCIONÁRIOS",
-          c: "#9b1c2e",
-          icon: "🎵",
-          cat: "prazo",
-          tip: "Na <strong>área de funcionários do Dungeon em Powiśle</strong>, durante 'To Dust, You Shall Return'. Use R2 ao entrar na área de funcionários. Pode não estar acessível após sair da missão.",
-        },
-        {
-          name: "Mentiroso! — Acobertar Petya diante do Tio Sasha",
-          risk: "MÉDIO · ESCOLHA DE DIÁLOGO",
-          c: "#8b7355",
-          icon: "🤥",
-          cat: "dialogo",
-          tip: "Depois da 'Festa Reptiliana' (Ato I), seu tio liga e começa 'O Preço da Amizade'. Investigue seu primo até achar o contrato no Lock, Stock, and Barrel. Ao falar com o tio, <strong>minta sobre o que aconteceu</strong>.",
-        },
-        {
-          name: "Guloso — Colocar os donuts na mesa",
-          risk: "BAIXO · AÇÃO ESPECÍFICA",
-          c: "#50b09a",
-          icon: "🍩",
-          cat: "dialogo",
-          tip: "Na sidequest 'Cognitive Function': compre os donuts na confeitaria (Norte Śródmieście), vá à tarde à livraria antiquária e COLOQUE-OS NA MESA — só abrir o inventário não é suficiente.",
-        },
-        {
-          name: "Artista de Esboços — Esboços ligados a missões",
-          risk: "BAIXO · ATENÇÃO DURANTE QUESTS",
-          c: "#50b09a",
-          icon: "✏️",
-          cat: "colecionavel",
-          tip: "A maioria dos 55 esboços é permanente, mas 3 são confirmados como perdíveis: <strong>Licor de Marmelo</strong> (só na 1ª vez que você entra na casa dos Szulski, na missão 'Mermaid City's Son'), <strong>Soirée</strong> (só na missão 'Festa Reptiliana', ao entrar na Suíte 237 do Hotel Imperial) e <strong>Lutas no Calabouço</strong> (há momentos em que o prédio fica fechado). Outros dependem de escolhas em quests (cacau com Grazynska, o scotch no porão, as mesas de comida da Festa Reptiliana). Missões e Segredos Urbanos têm prazo que avança a cada missão principal concluída: explore cada distrito antes de avançar.",
-        },
-        {
-          name: "Telemarketing — Sela de luxo para Bucéfalo",
-          risk: "MÉDIO · INÍCIO DO ATO II",
-          c: "#8b7355",
-          icon: "📞",
-          cat: "prazo",
-          tip: "Assim que o Ato II começa, a sidequest 'Quitting Time' surge em Sul Śródmieście, em frente ao bar de Abaurycy (greve dos operários). Pelos pensamentos de um operário você chega ao escritório do capataz (a sudoeste do protesto). Invada, atenda o telefone e peça a melhor sela para o seu cavalo.",
-        },
-        {
-          name: "Malmequeres Amarelos e Ela — Últimos pensamentos do marido",
-          risk: "MÉDIO · INÍCIO DO ATO II",
-          c: "#8b7355",
-          icon: "🌼",
-          cat: "prazo",
-          tip: "No começo do Ato II, um recorte de jornal em Norte Śródmieście (acima do alfaiate) inicia 'Front Page'. Ajude o repórter Fejgin. Na Estação de Viena (Sul Śródmieście) ache o recibo perto do local da bomba; isso leva à viúva, em Norte Śródmieście (perto da confeitaria). <strong>Conte a ela os últimos pensamentos do marido</strong>.",
-        },
-        {
-          name: "Politicamente Envolvido — Três casos encerrados",
-          risk: "MÉDIO · CUMULATIVO",
-          c: "#8b7355",
-          icon: "🗞️",
-          cat: "prazo",
-          tip: "Exige concluir 3 sidequests: 'O Preço da Amizade', 'Quitting Time' e 'Front Page'. O troféu sai ao terminar 'Front Page' no Ato II. Perder qualquer uma das três impede o troféu.",
-        },
-        {
-          name: "Agora Entendo — Todas as visões de Upyr",
-          risk: "MÉDIO · CUMULATIVO",
-          c: "#8b7355",
-          icon: "🌀",
-          cat: "prazo",
-          tip: "Começa no beco sul de Powiśle no Ato I. Siga os ícones '?' do Upyr em cada distrito. Não pule nenhuma visão ao explorar — cada uma é necessária para a conclusão no Ato II.",
-        },
-        {
-          name: "Alguém Vai Apanhar... — Captura de Krampus",
-          risk: "MUITO ALTO · PRAZO INTERNO",
-          c: "#c9922a",
-          icon: "🎄",
-          cat: "prazo",
-          tip: "No <strong>Porto Praga</strong>, use Percepção para encontrar 2 itens (à esquerda da diligência + Mercado Leste). Tem relógio no diário. Vá ao Porto Praga imediatamente quando o distrito abrir no Ato II.",
-        },
-        {
-          name: "Último Desejo / Presente a Pedido (Djinn — exclusivos)",
-          risk: "ALTO · EXCLUSIVOS",
-          c: "#c9922a",
-          icon: "🧞",
-          cat: "excl",
-          tip: "No final de 'Fearless' (Mirów), você escolhe ficar com o Djinn ou dá-lo a Leila. São exclusivos. <strong>Faça SAVE MANUAL antes da decisão final</strong>. Ficar com o Djinn também desbloqueia a árvore Coração.",
-        },
-        {
-          name: "Wiktor da Arábia — Vencer Ali no poço",
-          risk: "MÉDIO · DENTRO DE 'FEARLESS'",
-          c: "#8b7355",
-          icon: "🏜️",
-          cat: "dialogo",
-          tip: "Na sidequest 'Fearless' (Djinn, Mirów), ao perseguir Leila, use Percepção para achar itens até a casa dela, incluindo uma bica d'água. Ao tocá-la você vai a um poço no deserto, onde Ali fala com você. Use respostas de Orgulho e exija saber quem ele é: começa a luta. Vença.",
-        },
-        {
-          name: "Domar a Argila / Não é Minha Argila (Gólem — exclusivos)",
-          risk: "ALTO · EXCLUSIVOS",
-          c: "#c9922a",
-          icon: "🪨",
-          cat: "excl",
-          tip: "Em 'Clay Ambitions' você escolhe ficar com o Gólem ou devolvê-lo. São troféus exclusivos. <strong>Faça SAVE MANUAL antes desta missão</strong> — recarregue para pegar os dois. Ficar com o Gólem também desbloqueia a árvore Ato.",
-        },
-        {
-          name: "Professor Exigente — Falar sobre os 3 adereços",
-          risk: "MÉDIO · JANELA ESPECÍFICA",
-          c: "#8b7355",
-          icon: "🎓",
-          cat: "prazo",
-          tip: "Inicie 'Private Lesson' ANTES de completar 'Clay Ambitions'. Depois de Clay Ambitions, fale com Ligia para 'A Story of One Lecture'. Pegue os 3 adereços no gabinete do pai e mencione os 3 durante a palestra.",
-        },
-        {
-          name: "Gramofone 7/8 — M. Warshawsky: Oyfn Pripetshik (Sinagoga Nożyk)",
-          risk: "CRÍTICO · MISSÃO ESPECÍFICA",
-          c: "#9b1c2e",
-          icon: "🎵",
-          cat: "prazo",
-          tip: "Disponível <strong>APENAS no escritório da Sinagoga Nożyk durante 'All Our Curses'</strong>. É o único momento em que Wiktor tem acesso ao escritório. Use R2 imediatamente ao entrar e colete antes de sair.",
-        },
-        {
-          name: "Gramofone 8/8 — E. Satie: Gymnopédie (Apt. Faldjey)",
-          risk: "CRÍTICO · UMA ÚNICA JANELA",
-          c: "#9b1c2e",
-          icon: "🎵",
-          cat: "prazo",
-          tip: "Disponível <strong>APENAS durante 'Something Ends, Something Begins'</strong> no apartamento de Faldjey (Bazar Różycki). Ao entrar, use R2 imediatamente e colete. O apartamento fecha após a quest — sem segunda chance. Este é o colecionável que mais pessoas perdem na platina.",
-        },
-        {
-          name: "Amante da Música — 8 Gramofones",
-          risk: "BAIXO (maioria) / CRÍTICO (1 confirmado: Gymnopédie)",
-          c: "#50b09a",
-          icon: "🎵",
-          cat: "colecionavel",
-          tip: "Dos 8 gramofones, só o <strong>Gymnopédie</strong> (apartamento de Faldjey) tem janela única confirmada: só dá para entrar durante 'Algo Termina, Algo Começa'. O <strong>Arabesque</strong> fica num prédio (Dungeon) que nem sempre abre, e o <strong>Oyfn Pripetshik</strong> está no escritório da sinagoga (guia anterior do site aponta a missão 'All Our Curses' como única janela; a fonte atual não confirma). Os demais ficam em locais comuns (casa dos Szulski, Suíte 237 do Hotel Imperial, Bar London, galpão de Porto Praga, casa de Rasputin). Detalhes na aba Colecionáveis.",
-        },
-        {
-          name: "É um Acordo! — Vendeta com Abaurycy",
-          risk: "MÉDIO · ÚLTIMA SIDEQUEST DO ATO II/III",
-          c: "#8b7355",
-          icon: "🤝",
-          cat: "prazo",
-          tip: "Exige ter concluído 'Quitting Time'. Ao chegar na missão 'O Gambito do Diabo', vá ao Bar London (Sul Śródmieście) e fale com Abaurycy para iniciar 'Here We Go Again'. Resolva como quiser e conclua.",
-        },
-        {
-          name: "Estudante Eterno — Universidade Volante + Czeslaw",
-          risk: "MÉDIO · ÚLTIMA SIDEQUEST",
-          c: "#8b7355",
-          icon: "📚",
-          cat: "prazo",
-          tip: "A última sidequest antes do ponto de não retorno. Requer TODAS as quests da Universidade anteriores completas. Procure <strong>Czeslaw do lado de fora da casa</strong> durante 'The Devil's Gambit'. Pode demorar a aparecer — volte e tente de novo.",
-        },
-        {
-          name: "Contribuição à Ciência — Legalizar a Universidade",
-          risk: "MÉDIO · CUMULATIVO",
-          c: "#8b7355",
-          icon: "🔬",
-          cat: "prazo",
-          tip: "Desbloqueia nos cards do final. Requer completar 'Cognitive Function' + 'Private Lesson' + 'A Story of One Lecture' + encorajar Czeslaw a continuar. Falhe em qualquer etapa e o troféu não aparece.",
-        },
-        {
-          name: "Essa Foto Me Deixa Mal — 3 Cartazes no Ato III",
-          risk: "MÉDIO · ATO III APENAS",
-          c: "#8b7355",
-          icon: "📌",
-          cat: "prazo",
-          tip: "Os cartazes só aparecem no Ato III, depois de escapar da Citadela. Locais: 1) do lado de fora do apartamento de Faldjey (já no início do Ato III); 2) em Powiśle, perto do poste de luz ao lado da área da festa de Rasputin; 3) durante a missão final 'Perto da Macieira', perto da esquina ao norte da casa de Wiktor. Arranque os 3 antes de concluir o jogo.",
-        },
-        {
-          name: "Asas do Orgulho — Deixar a Falha de Orgulho amadurecer",
-          risk: "ALTO · JOGATINA DE ORGULHO",
-          c: "#c9922a",
-          icon: "🔴",
-          cat: "mecânica",
-          tip: "Pensado para a jogatina de Orgulho: escolha respostas de Orgulho (ícone vermelho) até a Falha amadurecer e começar a decidir por você. Segundo o guia da Steam é relativamente fácil (o autor conseguiu perto do fim do Ato I), mas afeta alguns finais e conflita com troféus de empatia. Reserve para a 2ª jogatina.",
-        },
-        {
-          name: "Que Seja Feita Minha Vontade — Final 6 (Orgulho máximo)",
-          risk: "ALTO · JOGATINA INTEIRA",
-          c: "#c9922a",
-          icon: "🩸",
-          cat: "mecânica",
-          tip: "O único final que exige Orgulho alto acumulado. Siga os passos de 'Stay Put!' mas com o Flaw de Orgulho maduro. Reservado para a 2ª jogatina com Orgulho.",
-        },
+        // Ordem de perda: do início ao fim do jogo. engs = troféu(s) do card (imagem e descrição vêm de TROPHY_LIST)
+        {"engs": ["Father's Return"], "cat": "prazo", "risk": "MÉDIO · INÍCIO DO ATO I", "c": "#8b7355", "icon": "⚱️", "when": "Ato I — início", "steps": ["No começo do Ato I, alguém espera na frente de casa com um bilhete do coveiro (missão secundária 'They're Alive').", "Expulse quem profana o túmulo e investigue o cemitério à noite.", "Siga as pistas até a sede do grupo W.A.S. — faça um quicksave antes de entrar.", "Lá, fale com o líder e escolha opções pacíficas; exija um pedido de desculpas usando Orgulho.", "Proponha a solução: levar as cinzas do pai para casa.", "Pegue a urna no mausoléu e leve ao escritório da casa."]},
+        {"engs": ["Friends In High Places"], "cat": "excl", "risk": "CRÍTICO · ORDEM OBRIGATÓRIA", "c": "#9b1c2e", "icon": "🤵", "when": "Ato I — antes de Powiśle", "steps": ["Antes de ir a Powiśle, inicie 'To Dust You Shall Return'.", "Salve Svetlana e encontre Abaurycy.", "Quando ele perguntar se você já foi a Powiśle, responda NÃO.", "Mais adiante, ao ser atacado pelos pescadores em 'Art of Dying', escolha a opção 'Mencionar Abaurycy'."], "note": "Se for a Powiśle antes de falar com Abaurycy, o troféu fecha de vez — não existe recuperação."},
+        {"engs": ["Fight Club"], "cat": "prazo", "risk": "MÉDIO · MISSÃO DO ATO I", "c": "#8b7355", "icon": "🥊", "when": "Ato I — To Dust You Shall Return", "steps": ["Faz parte (opcional) da missão 'To Dust You Shall Return'.", "Ao acompanhar Ariel ao ringue atrás de Javier, aceite lutar.", "São 3 lutas; a vida se recupera entre elas.", "Vença as três."]},
+        {"engs": ["Now I Understand"], "cat": "prazo", "risk": "MÉDIO · CUMULATIVO", "c": "#8b7355", "icon": "🌀", "when": "Ato I ao II — visões de Upyr", "steps": ["Começa no beco sul de Powiśle, no Ato I.", "Siga os ícones '?' do Upyr em cada distrito.", "Não pule nenhuma visão ao explorar: todas são necessárias para a conclusão no Ato II."]},
+        {"engs": ["Slippery Situation"], "cat": "prazo", "risk": "MUITO ALTO · PRAZO DUPLO", "c": "#c9922a", "icon": "🌊", "when": "Ato I — antes do Ato II", "steps": ["São duas missões encadeadas: 'The Art of Dying' e 'Horses in the Sky'.", "As duas têm relógio no diário.", "A segunda exige Palavra nível 5.", "Conclua as duas antes de avançar para o Ato II.", "Morana também é necessária para completar a árvore de Mente (troféu 'Gênio!'), junto com o Lelek."], "note": "Se avançar para o Ato II antes, a janela fecha."},
+        {"engs": ["Negotiator"], "cat": "prazo", "risk": "MÉDIO · REQUISITO DE DIMENSÃO", "c": "#8b7355", "icon": "🕊️", "when": "Ato I — Horses in the Sky", "steps": ["Requer Coração nível 4: invista pontos em Coração antes da missão.", "Avise Pelevin do Esconderijo ANTES de entrar.", "Use Coração 4 na conversa com o assassino."]},
+        {"engs": ["Music Lover"], "cat": "colecionavel", "risk": "CRÍTICO · 4 COM JANELA ÚNICA", "c": "#50b09a", "icon": "🎵", "when": "Ato I ao III — 8 gramofones", "steps": ["Quantidade: 8 gramofones no total (locais e imagens na aba Colecionáveis). Só aparecem durante missões principais, e alguns são perdíveis.", "Joplin — Maple Leaf Rag (Bar London): só dá para pegar enquanto você está na área dos funcionários, durante a missão em que entra lá.", "Arabesque (C. Debussy): sala dos funcionários do Dungeon, em Powiśle, durante 'To Dust, You Shall Return' — só enquanto você estiver nessa área.", "Oyfn Pripetshik (M. Warshawsky): escritório da Sinagoga Nożyk, em Mirów, durante 'All Our Curses' — só enquanto você estiver no escritório.", "Gymnopédie (E. Satie): apartamento de Faldjey, no Bazar Różycki, durante 'Algo Termina, Algo Começa'. Use R2 imediatamente ao entrar e não saia sem pegar; é o que mais gente perde (há relato de que ainda dá para pegar no Ato III seguindo com a coterie).", "Os outros 4 ficam em locais comuns: casa da família (Noturno, 1º andar), apartamento dos Nadarzyński (Tuileries), Suíte 237 do Hotel Imperial (Mazurca) e galpão de Porto Praga (Golliwogg's Cakewalk, durante 'To Dust, You Shall Return')."]},
+        {"engs": ["Liar, Liar"], "cat": "dialogo", "risk": "MÉDIO · ESCOLHA DE DIÁLOGO", "c": "#8b7355", "icon": "🤥", "when": "Ato I — após a Festa Reptiliana", "steps": ["Depois da 'Festa Reptiliana', seu tio liga e começa 'O Preço da Amizade'.", "Investigue seu primo até achar o contrato no Lock, Stock, and Barrel.", "Ao falar com o tio, minta sobre o que aconteceu."]},
+        {"engs": ["Sweet Tooth"], "cat": "dialogo", "risk": "BAIXO · AÇÃO ESPECÍFICA", "c": "#50b09a", "icon": "🍩", "when": "Ato I — Cognitive Function", "steps": ["Missão secundária 'Cognitive Function'.", "Compre os donuts na confeitaria (Norte Śródmieście).", "Vá à tarde à livraria antiquária.", "COLOQUE OS DONUTS NA MESA — só abrir o inventário não basta."]},
+        {"engs": ["Sketch Artist"], "cat": "colecionavel", "risk": "BAIXO (maioria) · 6 COM RISCO", "c": "#50b09a", "icon": "✏️", "when": "Ato I ao III — 55 esboços", "steps": ["Quantidade: 55 esboços; a maioria vem de Segredos Urbanos, que aparecem como estrela no mapa.", "Licor de Marmelo: antes da leitura do testamento, conclua a busca do licor para o tio ('Mermaid City's Son'); só dá para pegar na 1ª vez em que você entra na casa.", "Abaurycy Niedzic: vá ao Elysium falar com Abaurycy antes de 'Lock, Stock, and Barrel' (durante 'Bastardos da Noite').", "Exposição de Pássaros Exóticos e Soirée: Hotel Imperial, durante a 'Festa Reptiliana' (a Soirée exige entrar na Suíte 237). O primeiro pode estar lá só durante a missão.", "Lutas no Calabouço: durante 'To Dust, You Shall Return'; pode estar disponível só nesse período ou só depois de vencer as 3 lutas do ringue.", "Fogos de Artifício de Verdade: missão secreta 'Vara para o Herói', descoberta a partir do Segredo Urbano dos fogos; tem prazo.", "Alguns dependem de escolhas em missões (cacau com Grażyna, o scotch no porão, as mesas de comida da Festa Reptiliana).", "Missões e Segredos Urbanos têm prazo que avança a cada missão principal: explore cada distrito antes de avançar."]},
+        {"engs": ["Telemarketing"], "cat": "prazo", "risk": "MÉDIO · INÍCIO DO ATO II", "c": "#8b7355", "icon": "📞", "when": "Ato II — início", "steps": ["Assim que o Ato II começa, a missão 'Quitting Time' surge em Sul Śródmieście, em frente ao bar de Abaurycy (greve dos operários).", "Pelos pensamentos de um operário você chega ao escritório do capataz (a sudoeste do protesto).", "Invada, atenda o telefone e peça a melhor sela para o seu cavalo."]},
+        {"engs": ["Yellow Marigolds and Her"], "cat": "prazo", "risk": "MÉDIO · INÍCIO DO ATO II", "c": "#8b7355", "icon": "🌼", "when": "Ato II — início", "steps": ["No começo do Ato II, um recorte de jornal em Norte Śródmieście (acima do alfaiate) inicia 'Front Page'.", "Ajude o repórter Fejgin.", "Na Estação de Viena (Sul Śródmieście), ache o recibo perto do local da bomba.", "O recibo leva à viúva, em Norte Śródmieście (perto da confeitaria).", "Conte a ela os últimos pensamentos do marido."]},
+        {"engs": ["Politically Involved"], "cat": "prazo", "risk": "MÉDIO · CUMULATIVO", "c": "#8b7355", "icon": "🗞️", "when": "Ato II — após Front Page", "steps": ["Exige concluir 3 missões secundárias: 'O Preço da Amizade', 'Quitting Time' e 'Front Page'.", "O troféu sai ao terminar 'Front Page', no Ato II."], "note": "Perder qualquer uma das três impede o troféu."},
+        {"engs": ["Someone's Getting the Birch Rod..."], "cat": "prazo", "risk": "MUITO ALTO · PRAZO INTERNO", "c": "#c9922a", "icon": "🎄", "when": "Ato II — Porto Praga", "steps": ["Em Porto Praga, use Percepção para encontrar 2 itens (à esquerda da diligência e no Mercado Leste).", "A missão tem relógio no diário.", "Vá a Porto Praga imediatamente quando o distrito abrir, no Ato II.", "Krampus também é necessário para completar a árvore de Palavra (troféu 'Retórico'), junto com a Veles."]},
+        {"engs": ["Wiktor of Arabia"], "cat": "dialogo", "risk": "MÉDIO · DENTRO DE 'FEARLESS'", "c": "#8b7355", "icon": "🏜️", "when": "Ato II — dentro de Fearless", "steps": ["Na missão 'Fearless' (Djinn, Mirów), ao perseguir Leila, use Percepção para achar itens até a casa dela, incluindo uma bica d'água.", "Ao tocá-la, você vai a um poço no deserto, onde Ali fala com você.", "Use respostas de Orgulho e exija saber quem ele é: começa a luta.", "Vença Ali."]},
+        {"engs": ["Last Wish", "Gift on Request"], "cat": "excl", "risk": "ALTO · EXCLUSIVOS", "c": "#c9922a", "icon": "🧞", "when": "Ato II — final de Fearless", "steps": ["No final de 'Fearless' (Mirów), você escolhe: ficar com o Djinn (Último Desejo) ou dá-lo a Leila (Presente a Pedido).", "Os dois são exclusivos: faça SAVE MANUAL antes da decisão final.", "Ficar com o Djinn também desbloqueia a árvore Coração."]},
+        {"engs": ["Heart on Your Sleeve"], "cat": "excl", "risk": "ALTO · DEPENDE DO DJINN", "c": "#c9922a", "icon": "❤️", "when": "Ato II — final de Fearless", "steps": ["Exige desenvolver por completo a dimensão Coração.", "Isso depende do Upyr (que já está com você) e do Djinn: o Djinn é necessário para fechar a árvore de Coração.", "Em 'Fearless' (Mirów), fique com o Djinn em vez de deixá-lo com Leila."], "note": "Dar o Djinn a Leila impede este troféu nessa jogatina — por isso o save manual antes da decisão."},
+        {"engs": ["Demanding Professor"], "cat": "prazo", "risk": "MÉDIO · JANELA ESPECÍFICA", "c": "#8b7355", "icon": "🎓", "when": "Ato II — antes de concluir Clay Ambitions", "steps": ["Inicie 'Private Lesson' ANTES de completar 'Clay Ambitions'.", "Depois de Clay Ambitions, fale com Ligia para 'A Story of One Lecture'.", "Pegue os 3 adereços no gabinete do pai.", "Mencione os 3 durante a palestra."]},
+        {"engs": ["Taming of Clay", "Not My Clay, Not My Problem"], "cat": "excl", "risk": "ALTO · EXCLUSIVOS", "c": "#c9922a", "icon": "🪨", "when": "Ato II — Clay Ambitions", "steps": ["Em 'Clay Ambitions' você escolhe: ficar com o Gólem (Domar a Argila) ou devolvê-lo (Não é Minha Argila).", "Os dois são exclusivos: faça SAVE MANUAL antes da missão e recarregue para pegar os dois.", "Ficar com o Gólem também desbloqueia a árvore Ato."]},
+        {"engs": ["Man of Action"], "cat": "excl", "risk": "ALTO · DEPENDE DO GÓLEM", "c": "#c9922a", "icon": "⚔️", "when": "Ato II — Clay Ambitions", "steps": ["Exige desenvolver por completo a dimensão Ação.", "Precisa do Bukavac (salator principal) e do Gólem.", "Em 'Ambições de Argila', fique com o Gólem em vez de devolvê-lo a Ariel."], "note": "Devolver o Gólem a Ariel impede este troféu nessa jogatina — por isso o save manual antes da missão."},
+        {"engs": ["It's a Deal!"], "cat": "prazo", "risk": "MÉDIO · ÚLTIMA SIDEQUEST DO ATO II/III", "c": "#8b7355", "icon": "🤝", "when": "Ato III — Gambito do Diabo", "steps": ["Exige ter concluído 'Quitting Time'.", "Ao chegar na missão 'O Gambito do Diabo', vá ao Bar London (Sul Śródmieście) e fale com Abaurycy para iniciar 'Here We Go Again'.", "Resolva como quiser e conclua."]},
+        {"engs": ["Eternal Student"], "cat": "prazo", "risk": "MÉDIO · ÚLTIMA SIDEQUEST", "c": "#8b7355", "icon": "📚", "when": "Ato III — última sidequest", "steps": ["É a última missão secundária antes do ponto sem volta.", "Exige TODAS as missões anteriores da Universidade concluídas.", "Procure Czeslaw do lado de fora da casa durante 'The Devil's Gambit'.", "Ele pode demorar a aparecer: volte e tente de novo."]},
+        {"engs": ["Contribution to Science"], "cat": "prazo", "risk": "MÉDIO · CUMULATIVO", "c": "#8b7355", "icon": "🔬", "when": "Ato III — cards do final", "steps": ["Desbloqueia nos cards do final.", "Exige concluir 'Cognitive Function', 'Private Lesson' e 'A Story of One Lecture'.", "Encoraje Czeslaw a continuar."], "note": "Falhe em qualquer etapa e o troféu não aparece."},
+        {"engs": ["This Picture Makes Me Look Fat"], "cat": "prazo", "risk": "MÉDIO · ATO III APENAS", "c": "#8b7355", "icon": "📌", "when": "Ato III — 3 cartazes", "steps": ["Os cartazes só aparecem no Ato III, depois de escapar da Citadela.", "1) Do lado de fora do apartamento de Faldjey (já no início do Ato III).", "2) Em Powiśle, perto do poste de luz ao lado da área da festa de Rasputin.", "3) Durante a missão final 'Perto da Macieira', perto da esquina ao norte da casa de Wiktor.", "Arranque os 3 antes de concluir o jogo."]},
+        {"engs": ["What If I Just Quit?"], "cat": "mecânica", "risk": "ALTO · PEDE ORGULHO BAIXO", "c": "#c9922a", "icon": "🚪", "when": "Ato III — julgamento", "steps": ["Exige Orgulho baixo.", "No julgamento com o 'Pai', perto do fim, ele comenta que pode haver outro caminho além de Rasputin e da coterie: pergunte o que ele quer dizer.", "Pouco depois, converse com o Upyr sobre isso e depois com Ligia, perguntando sobre ir embora.", "Se você foi um bom irmão, ela concorda: o jogo termina na hora e o troféu sai."], "note": "Use o save do 'Gambito do Diabo': esse final encerra o jogo."},
+        {"engs": ["The More, the Merrier", "Arm in Arm with the Devil"], "cat": "excl", "risk": "CRÍTICO · EXCLUSIVOS (OURO)", "c": "#9b1c2e", "icon": "🏆", "when": "Ato III — At the Crossroads", "steps": ["São os dois troféus de ouro e são exclusivos: a decisão acontece na missão principal 'At the Crossroads'.", "Quanto Mais, Melhor: todos se reúnem na casa de Faldjey para o ritual de ligação e você entra na coterie. Não é um final em si, mas trava você nos finais da coterie.", "De Mãos Dadas com o Diabo: depois do julgamento, conte sua decisão ao Upyr e vá dizer a Rasputin que está com ele. Também não é um final, mas trava você nos finais de Rasputin.", "Faça saves em 'The Devil's Gambit' e em 'At the Crossroads' para conseguir 5 dos 6 finais numa jogatina boa."], "note": "Escolher um lado fecha o outro nessa jogatina: sem save, só dá para pegar o outro ouro refazendo a escolha."},
+        {"engs": ["Howdy, Partner"], "cat": "mecânica", "risk": "ALTO · DEPENDE DO COMPORTAMENTO", "c": "#c9922a", "icon": "🤠", "when": "Ato III — final de Rasputin", "steps": ["Entre pelo caminho de Rasputin (De Mãos Dadas com o Diabo).", "Ao longo do jogo, não seja rude com Rasputin: se for, esse final pode ficar travado.", "Na missão final, resolva Larezov, Mary e a mulher pregadora; impeça o atentado de Wanda (a conversa acontece naturalmente).", "Na cena final, não se oponha a Rasputin e elogie-o: vocês governam juntos."], "note": "É o final em que você NÃO denuncia Rasputin; denunciá-lo dá 'Fique Parado!' ou 'Que Seja Feita Minha Vontade'."},
+        {"engs": ["Wings of Pride"], "cat": "mecânica", "risk": "ALTO · JOGATINA DE ORGULHO", "c": "#c9922a", "icon": "🔴", "when": "Jogatina de Orgulho", "steps": ["Pensado para a jogatina de Orgulho: escolha respostas de Orgulho (ícone vermelho).", "Continue até a Falha amadurecer e começar a decidir por você.", "Costuma sair perto do fim do Ato I, mas afeta alguns finais e conflita com troféus de empatia: reserve para a 2ª jogatina."]},
+        {"engs": ["Let My Will Be Done"], "cat": "mecânica", "risk": "ALTO · JOGATINA INTEIRA", "c": "#c9922a", "icon": "🩸", "when": "Final — Orgulho máximo", "steps": ["É o único final que exige Orgulho alto acumulado.", "Siga os passos de 'Stay Put!', mas com a Falha de Orgulho amadurecida.", "Reservado para a 2ª jogatina com Orgulho."]},
       ];
 
       // ── CHECKLIST ──
@@ -2927,195 +2859,7 @@
         '[ATO III] Completei todos os 6 finais usando salvamentos estratégicos?',
       ];
 
-      // ── TIPS ──
-      const TIPS = [
-        // ── PLATINA / META ──
-        {
-          icon: '💾',
-          t: 'Estratégia de Salvamentos — A Regra de Ouro',
-          d: 'Faça <strong>saves manuais obrigatórios</strong> em 3 momentos: (1) Antes de decidir sobre o Gólem em <em>Ambições de Argila</em>; (2) Antes da decisão final do Djinn em <em>Sem Medo a Nada</em>; (3) Antes de falar com Upyr na lareira em <em>O Gambito do Diabo</em>. Esses 3 pontos cobrem todos os troféus exclusivos e os 6 finais. <strong>Você pode salvar a qualquer momento, inclusive antes de conversas</strong> — mas não durante elas.',
-        },
-        {
-          icon: '😤',
-          t: 'Mecânica de Orgulho — 2 Jogatinas Recomendadas',
-          d: 'O troféu <strong>Alas do Orgulho</strong> + Final 6 (<em>Que Seja Feita Minha Vontade</em>) exigem respostas com ícone vermelho (orgulho) ao longo de toda a campanha — em conflito com troféus de empatia. Estratégia: <strong>1ª jogatina</strong> neutra/empática + saves estratégicos para os 6 finais; <strong>2ª jogatina curta</strong> com orgulho em tudo. Você acumula pontos muito mais rápido na 2ª jogatina.',
-        },
-        {
-          icon: '🎭',
-          t: 'Todos os 6 Finais — Como Fazer em 1 Ciclo',
-          d: 'No save da lareira (<em>O Gambito do Diabo</em>): (1) Partir → Final 1; (2) Camarilla → save na escada → Impedir Wanda → Final 2; recarregar → Deixar Wanda → Final 3; recarregar o save da lareira → (4) Rasputin → apoiar → Final 4; recarregar → (5) Trair Rasputin → Final 5. O Final 6 (orgulho máximo) fica para a 2ª jogatina.',
-        },
-        {
-          icon: '🌀',
-          t: 'Salatores Opcionais — Ordem de Prioridade',
-          d: 'Capture na ordem: <strong>1º Morana</strong> (Ato I — Porto Powisle, prazo rígido, requer Palavra 5); <strong>2º Krampus</strong> (Ato II — Praga, prazo interno); depois decida sobre <strong>Gólem</strong> e <strong>Djinn</strong> com save manual. Pular Morana ou Krampus fecha as árvores de Coração e Palavra, bloqueando troféus de dimensão.',
-        },
-        {
-          icon: '🧠',
-          t: 'Árvores de Habilidade — Truque dos Saves',
-          d: 'Para pegar os 4 troféus de árvore completa sem gastar todos os seus pontos permanentemente: acumule <strong>10+ pontos de taumaturgia</strong> sem gastar, faça um save, desbloqueie toda uma árvore (o troféu dispara), recarregue o save e faça o mesmo com a próxima. Repita para as 4 dimensões.',
-        },
-        {
-          icon: '📖',
-          t: 'Missões com Prazo — Faça Primeiro, Sempre',
-          d: 'Sidequests com <strong>ícone de relógio</strong> no diário expiram ao avançar a história principal. Sempre que um novo distrito ou ato abrir, verifique o diário antes de fazer missões principais. Prioridade no Ato II: Arte de Morrer → Cavalos no Céu (Morana) → Uma Vara para o Herói (Krampus) → as 3 políticas → Universidade Volante.',
-        },
 
-        // ── EXPLORAÇÃO ──
-        {
-          icon: '👁️',
-          t: 'Use R2 (Visão Aureal) em Todo Ambiente — Inclusive Revisitando',
-          d: 'Pressionar R2 revela objetos, rastros e coleccionáveis invisíveis a olho nu. Use em <strong>cada novo cômodo antes de avançar</strong>. Importante: conforme a história avança, <strong>novos objetos e rastros aparecem em áreas já visitadas</strong> — volte e use R2 novamente. Rastros marcados em vermelho indicam que há mais para descobrir.',
-        },
-        {
-          icon: '💎',
-          t: 'Interaja com Tudo — Cada Item Dá XP',
-          d: '<strong>Todo objeto interativo dá pontos de XP</strong>, mesmo que seja apenas um cartaz ou jornal. Isso se acumula rapidamente e pode render novos níveis sem esforço extra. Além disso, jornais, revistas e cartas revelam informações sobre sidequests e NPCs — e alguns itens <strong>ativam missões que não têm marcador</strong> no mapa.',
-        },
-        {
-          icon: '🕐',
-          t: 'Hora do Dia Afeta NPCs e Pistas',
-          d: 'Há 4 períodos do dia (manhã, meio-dia, tarde, noite) — troque sentando em <strong>bancos com ícone de relógio</strong>. Diferentes NPCs e pistas aparecem em diferentes horários: algumas sidequests só avançam à noite, outras de manhã. Ao explorar um novo distrito, <strong>passe pelos 4 períodos com R2 ativado</strong> para não perder nada.',
-        },
-        {
-          icon: '⚠️',
-          t: 'Ponto de Não Retorno — Sempre Aceite o Adiamento',
-          d: 'Antes de cruzar pontos de não retorno da história principal, o jogo <strong>avisa e oferece adiar</strong>. Aceite sempre: use esse tempo para explorar a área completamente, pegar coleccionáveis e terminar sidequests locais. Um bom exemplo: antes da leitura do testamento do pai, explore a casa inteira — depois não é possível voltar.',
-        },
-        {
-          icon: '🗒️',
-          t: 'Subtarefas das Missões Dão Pistas Extras',
-          d: 'Missões com <strong>lista de subtarefas</strong> escondem informações importantes. Complete cada subtarefa antes de avançar o objetivo principal: elas frequentemente revelam evidências extras, opções de diálogo adicionais e até escolhas diferentes no desfecho da missão.',
-        },
-
-        // ── COMBATE ──
-        {
-          icon: '🎯',
-          t: 'Remova Traços dos Inimigos com o Salator Certo',
-          d: 'Inimigos têm <strong>traços ativos</strong> (ícone à esquerda da barra de vida) que dão imunidade, resistência ou cura passiva. Para remover um traço, ataque com o <strong>Salator da Dimensão correspondente</strong> — o nome dele aparece na descrição do traço, e o ícone fica verde quando selecionado. Priorize inimigos com imunidade: eles são imunes a estados negativos.',
-        },
-        {
-          icon: '⚡',
-          t: 'Foco e Estado de Colapso — O Ciclo Central do Combate',
-          d: 'Reduzir o <strong>Foco</strong> de um inimigo a zero coloca-o em <strong>Colapso</strong>: ele fica mais vulnerável e causa menos dano. Use habilidades de desvio (Diversion) ou ataques rápidos para isso. Priorize inimigos com <strong>menos pontos de Foco</strong> — é mais rápido colocá-los em Colapso. Após o Colapso, lance um ataque forte para maximizar o dano.',
-        },
-        {
-          icon: '📋',
-          t: 'Fila de Ações — Monitore e Cancele a Tempo',
-          d: 'A barra de ações no topo mostra tudo o que vai acontecer nos próximos turnos. <strong>Cancele uma ação planejada</strong> clicando com botão direito nela na fila — útil quando percebe que um ataque vai chegar tarde ou que o inimigo mudou de posição. A <strong>seção piscando</strong> na barra de vida de Wiktor mostra o dano que chegará — não é fixo, pode mudar se você interromper inimigos.',
-        },
-        {
-          icon: '🩸',
-          t: 'Sufrimiento (Sofrimento) — Empilhe para Dano Passivo',
-          d: 'O estado <strong>Sofrimento</strong> drena HP do inimigo a cada turno e pode ser empilhado até 4 vezes. Use <em>Aullido</em> do Bukavac e <em>Velha Ferida</em> do Wiktor repetidamente. É a melhor estratégia para inimigos com alta resistência a dano direto e é necessário para os troféus <em>Solução Pacífica</em> e <em>Sofrimento Eterno</em>.',
-        },
-        {
-          icon: '🔄',
-          t: 'Troque Passivos Antes de Cada Combate',
-          d: 'As <strong>upgrades passivas</strong> de habilidades podem ser trocadas a qualquer momento, inclusive <strong>antes do combate começar</strong> passando o cursor sobre os inimigos. Ajuste os passivos para cada situação: bônus de dano bruto para um inimigo com muita vida, interrupções para inimigos com muita velocidade. <strong>Aumentos de dano não devem ser aplicados a debuffs</strong> — só a ataques que causam dano direto.',
-        },
-        {
-          icon: '🛡️',
-          t: 'Inimigos Não Escalam com Você',
-          d: 'Ao contrário de muitos RPGs, <strong>os inimigos não ficam mais fortes</strong> conforme você sobe de nível. Se um encontro parecer impossível, evite-o agora, ganhe mais Salatores e habilidades, e volte depois — a luta será muito mais fácil. Use isso a seu favor em bosses opcionais que pareçam travados.',
-        },
-        {
-          icon: '💚',
-          t: 'Habilidade Eerie Intoxication do Upyr — Cure-se em Combate',
-          d: 'Uma das habilidades mais úteis do início do jogo: <em>Embriaguez Sinistra</em> do Upyr causa dano <strong>E cura Wiktor em 50% do dano causado</strong>, com tempo de recarga curto. Priorize mantê-la ativa em combates difíceis e use-a antes de ondas de reforços chegarem — chegar na segunda onda com vida cheia é fundamental.',
-        },
-
-        // ── DESENVOLVIMENTO ──
-        {
-          icon: '⚖️',
-          t: 'Distribua Pontos nas 4 Dimensões — Não Especialize',
-          d: "Colocar todos os pontos em uma única Dimensão bloqueia <strong>opções de diálogo, investigações e sidequests</strong> que requerem outros valores. Os primeiros níveis de cada Dimensão custam apenas 1 ponto — invista cedo em todas as quatro. Isso também abre <strong>mais informações via R2</strong> ao investigar objetos ('Dimensão muito baixa' é a mensagem de alerta).",
-        },
-        {
-          icon: '🔍',
-          t: "'Dimensão Muito Baixa' — Memorize e Volte",
-          d: 'Ao usar R2, algumas pistas mostram a mensagem <em>Dimensão muito baixa</em> com o valor necessário (ex: Palavra 5). <strong>Anote mentalmente esses locais</strong> e volte após investir pontos naquela Dimensão. Muitas dessas pistas levam a XP extra, sidequests ocultas e opções de diálogo exclusivas.',
-        },
-        {
-          icon: '🎁',
-          t: 'Sidequests de NPCs Recorrentes Valem Muito',
-          d: 'Sidequests com <strong>NPCs que reaparecem</strong> ao longo da campanha (Abaurycy, Lygia) não são apenas XP — ajudar esses personagens <strong>desbloqueia opções de diálogo exclusivas</strong> em missões principais e pode alterar os desfechos das histórias. São as sidequests mais importantes para não ignorar.',
-        },
-      ];
-
-      // ── SALATORES ──
-      const SALATORES = [
-        {
-          name: 'Bukavac',
-          type: 'Principal · Automático',
-          icon: '🐉',
-          ability: 'Primeiro Salator, obtido no prólogo. Habilidade Aullido (Howl) aplica Sufrimiento. Acesso à 2ª linha de Acto. Essencial para troféus de combate iniciais.',
-        },
-        {
-          name: 'Lelek',
-          type: 'Principal · Automático',
-          icon: '🦇',
-          ability: "Obtido na missão 'Bastardos da Noite' (Ato I). Acesso à 2ª linha de Mente. Parte da história principal — não pode ser perdido.",
-        },
-        {
-          name: 'Veles',
-          type: 'Principal · Automático',
-          icon: '🐍',
-          ability: "Obtido na missão 'Festa Reptiliana' (Ato I). Acesso à 2ª linha de Palavra. Parte da história principal — não pode ser perdido.",
-        },
-        {
-          name: 'Morana',
-          type: 'Opcional · Prazo Ato I/II',
-          icon: '🌊',
-          ability: "Capturada via sidequests 'Arte de Morrer' + 'Cavalos no Céu'. Requer Palavra nível 5. Desbloqueia árvore Coração completa e troféu 'Chorreando'.",
-        },
-        {
-          name: 'Krampus',
-          type: 'Opcional · Prazo Ato II',
-          icon: '🎄',
-          ability: "Capturado via sidequest 'Uma Vara para o Herói' em Praga. Tem prazo interno. Desbloqueia árvore Palavra completa e troféu 'Alguém vai Apanhar'.",
-        },
-        {
-          name: 'Gólem',
-          type: 'Opcional · Exclusivo Ato II',
-          icon: '🪨',
-          ability: "Missão 'Ambições de Argila'. Ficar com ele: troféu 'Domando a Argila' + árvore Acto. Devolver: troféu 'Não é Minha Argila'. Mutuamente exclusivos — use save.",
-        },
-        {
-          name: 'Djinn',
-          type: 'Opcional · Exclusivo Ato II',
-          icon: '🧞',
-          ability: "Sidequest 'Sem Medo a Nada' em Mirow. Ficar: troféu 'Último Desejo' + árvore Mente. Dar à Leila: troféu 'Presente Instantâneo'. Exclusivos — use save.",
-        },
-      ];
-
-      // ── KARMA / ESCOLHAS IMPORTANTES ──
-      const KARMA_CHOICES = [
-        {
-          ch: "Ato II — Missão 'Ambições de Argila' (Gólem)",
-          dec: "<strong>Salve antes desta missão.</strong> Escolher ficar com o Gólem dá 'Domando a Argila' + árvore Acto. Devolver ao Ariel dá 'Não é Minha Argila'. Use Chapter Select para pegar o outro após.",
-        },
-        {
-          ch: "Ato II — Sidequest 'Sem Medo a Nada' (Djinn, Mirow)",
-          dec: "<strong>Salve antes da decisão final.</strong> Ficar com Djinn dá 'Último Desejo' + árvore Mente completa. Dar à Leila dá 'Presente Instantâneo'. Exclusivos — se der, perde o troféu da árvore de Mente.",
-        },
-        {
-          ch: 'Ato II — Arte de Morrer / Amigos em Altos Lugares',
-          dec: 'Visite Abaurycy ANTES de ir a Powisle e diga que não foi. Isso destrava o diálogo para mencionar Abaurycy quando os pescadores atacarem durante a investigação — necessário para o troféu.',
-        },
-        {
-          ch: "Ato III — Missão 'O Gambito do Diabo' (Ponto Central)",
-          dec: '<strong>Salve aqui antes de tudo.</strong> A escolha na lareira (Camarilla / Rasputin / Partir) desbloqueia 5 dos 6 finais. O Final 6 requer orgulho alto — planeie uma 2ª passagem ou use este save.',
-        },
-        {
-          ch: 'Ato III — Finais da Camarilla (2 troféus)',
-          dec: "Após escolher Camarilla, salve na escada de pedra antes de entrar na gala. Wanda aparece: <strong>impeça-a</strong> → Final 2 / troféu 'Nova Camarilla'; carregue e <strong>deixe-a agir</strong> → Final 3 / troféu 'O Preço da Vitória'.",
-        },
-        {
-          ch: 'Ato III — Finais de Rasputin (2 troféus)',
-          dec: "Após escolher Rasputin, salve na escada. <strong>Apoie-o completamente</strong> → Final 4 / troféu 'O Que Há, Parceiro'; carregue e <strong>traia-o</strong> → Final 5 / troféu 'Fique Parado!'. O Final 6 (Taumaturgo Sangrento) exige orgulho máximo e trair Rasputin.",
-        },
-      ];
 
       // ── FILTROS (aba Troféus) ──
       const FILTERS = [
@@ -4187,30 +3931,64 @@
       // ═══════════════════════════════════════════════════════
 
       let perdFilter = 'all';
+      let perdSort = 'ordem';
+      const PERD_NV = { 'CRÍTICO': 1, 'MUITO ALTO': 2, 'ALTO': 3, 'MÉDIO': 4, 'BAIXO': 5 };
+      function perdNivel(p) {
+        const k = Object.keys(PERD_NV).find((x) => p.risk.startsWith(x));
+        return k ? PERD_NV[k] : 9;
+      }
+      function setPerdSort(modo, btn) {
+        perdSort = modo;
+        document.querySelectorAll('#ps-ordem, #ps-nivel').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPerdiveis();
+      }
+
+      function togglePerd(i) {
+        const b = document.getElementById('perdbody-' + i);
+        const open = b.style.display === 'none';
+        b.style.display = open ? 'block' : 'none';
+        document.getElementById('perdarr-' + i).textContent = open ? '▲' : '▼';
+      }
 
       function renderPerdiveis() {
         const perdGrid = document.getElementById('perd-grid');
         perdGrid.innerHTML = '';
+        perdGrid.style.display = 'block';
         const filtered = perdFilter === 'all' ? PERDIVEIS : PERDIVEIS.filter((p) => p.cat === perdFilter);
         document.getElementById('perd-count').textContent = `${filtered.length} de ${PERDIVEIS.length} itens`;
 
-        filtered.forEach((p) => {
-          const div = document.createElement('div');
-          div.className = 'perd-card';
-          div.style.borderLeftColor = p.c;
-          // Ícone de save se for exclusivo
-          const saveTag = p.cat === 'excl' ? `<span style="font-family:'Cinzel',serif;font-size:8px;padding:1px 6px;background:rgba(201,146,42,0.15);border:1px solid rgba(201,146,42,0.4);color:#e8c068;letter-spacing:1px;margin-left:4px">💾 SAVE MANUAL</span>` : '';
-          div.innerHTML = `
-      <span class="perd-icon">${p.icon}</span>
-      <div>
-        <div style="margin-bottom:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
-          <span class="perd-risk" style="color:${p.c};border-color:${p.c}44;background:${p.c}15">${p.risk}</span>${saveTag}
+        const lista = perdSort === 'nivel' ? filtered.slice().sort((x, y) => perdNivel(x) - perdNivel(y)) : filtered;
+        lista.forEach((p) => {
+          const i = PERDIVEIS.indexOf(p);
+          const trs = p.engs.map((e) => TROPHY_LIST.find((t) => t.eng === e)).filter(Boolean);
+          const t0 = trs[0] || { name: p.engs.join(' / '), icon: p.icon };
+          const ts = TYPE_S[t0.type] || TYPE_S.bronze;
+          const names = trs.map((t) => t.name).join(' / ');
+          const engs = trs.map((t) => t.eng).join(' / ');
+          const descs = trs.map((t) => (t.off ? `<div style="font-size:12px;color:var(--sepia);margin-top:3px;font-family:'Crimson Text',serif">${trs.length > 1 ? `<strong>${t.name}:</strong> ` : ''}${t.off}</div>` : '')).join('');
+          const saveTag = p.cat === 'excl' ? `<span style="font-family:'Cinzel',serif;font-size:8px;padding:1px 6px;background:rgba(201,146,42,0.15);border:1px solid rgba(201,146,42,0.4);color:#e8c068;letter-spacing:1px">💾 SAVE MANUAL</span>` : '';
+          const item = document.createElement('div');
+          item.className = 'tl-item';
+          item.innerHTML = `
+      <button class="tl-btn" onclick="togglePerd(${i})" style="border-left-color:${p.c}">
+        ${t0.img ? `<img class="tl-img" src="${t0.img}" alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">` : ''}<span class="tl-icon"${t0.img ? ' style="display:none"' : ''}>${p.icon}</span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:2px;align-items:center">
+            <span class="perd-risk" style="color:${p.c};border-color:${p.c}44;background:${p.c}15;margin-bottom:0">${p.risk}</span>${saveTag}
+            <span style="font-size:14px;color:${ts.text}"><span style="font-family:'Cinzel',serif;font-size:10px;color:var(--textMuted);margin-right:6px">${perdSort === 'ordem' ? PERDIVEIS.indexOf(p) + 1 + '.' : ''}</span>${names}</span>
+          </div>
+          <div style="font-size:10px;color:var(--textMuted);font-style:italic">${engs}</div>
+          ${descs}
+          <div style="font-size:10px;color:var(--textDim);margin-top:3px;font-family:'Cinzel',serif;letter-spacing:1px">⏳ ${p.when}</div>
         </div>
-        <div class="perd-name" style="color:${p.c}">${p.name}</div>
-        <div class="perd-tip">${p.tip}</div>
-      </div>
-    `;
-          perdGrid.appendChild(div);
+        <span class="tl-arrow" id="perdarr-${i}">▼</span>
+      </button>
+      <div class="tl-body" id="perdbody-${i}" style="background:${p.c}08;border-color:${p.c}33;display:none">
+        <ol style="margin:0 0 0 18px;padding:0">${p.steps.map((x) => `<li style="margin-bottom:4px">${x}</li>`).join('')}</ol>
+        ${p.note ? `<div style="color:var(--crimsonLt);margin-top:8px;font-style:italic">⚠ ${p.note}</div>` : ''}
+      </div>`;
+          perdGrid.appendChild(item);
         });
       }
 
@@ -4243,50 +4021,53 @@
       // ═══════════════════════════════════════════════════════
 
       // Grupos e separadores de seção das dicas
-      const TIP_SECTIONS = [
-        { label: '🏆 Estratégia para Platinar', color: '#c9922a', count: 6 },
-        { label: '🗺 Exploração e Coleccionáveis', color: '#50b09a', count: 5 },
-        { label: '⚔️ Combate e Salatores', color: '#9b1c2e', count: 6 },
-        { label: '📈 Desenvolvimento e Build', color: '#7a4580', count: 3 },
-      ];
+      const DICAS = [{"id": "inicio", "label": "Primeiros Passos", "ico": "https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/compass.svg", "intro": "O básico para não se perder nas primeiras horas: como investigar, onde gastar pontos e quando salvar.", "blocks": [{"type": "cards", "title": "Exploração e investigação", "items": [{"t": "Use a Percepção à vontade", "d": "A Percepção (R2) não custa nada: use a cada poucos segundos, mude de lugar e repita até algo aparecer. Pétalas vermelhas indicam um ponto de interesse por perto. Conforme a história avança surgem objetos e rastros novos em áreas já visitadas: volte e use de novo.", "tag": "Investigação", "c": "#50b09a"}, {"t": "Entenda os rastros", "d": "Todo rastro passa por três estágios: <strong>Desconhecido</strong> (rastro novo), <strong>Familiar</strong> (você já viu algo parecido) e <strong>Certo</strong> (você sabe exatamente a que ele se liga). Enquanto estiver Desconhecido, continue procurando na área; ao chegar a Certo, você sabe o que perseguir.", "tag": "Investigação", "c": "#50b09a"}, {"t": "“Dimensão muito baixa”", "d": "Alguns objetos mostram essa mensagem com o valor exigido (ex.: Palavra 5). Anote o lugar e volte depois de investir pontos naquela Dimensão: costuma render XP, sidequests ocultas e diálogos exclusivos.", "tag": "Investigação", "c": "#50b09a"}, {"t": "Interaja com tudo", "d": "Todo objeto interativo dá XP, até cartazes e jornais. Jornais, revistas e cartas também revelam sidequests e NPCs, e alguns itens ativam missões que não têm marcador no mapa.", "tag": "Investigação", "c": "#50b09a"}, {"t": "A hora do dia muda o mundo", "d": "Há 4 períodos (manhã, meio-dia, tarde e noite); troque sentando nos bancos com ícone de relógio. NPCs e pistas mudam por horário: ao explorar um distrito novo, passe pelos 4 períodos com a Percepção ativa.", "tag": "Investigação", "c": "#50b09a"}]}, {"type": "cards", "title": "Missões e decisões", "items": [{"t": "Troque o foco da missão", "d": "Quando a missão se divide em partes, uma fica destacada. Troque o foco antes de viajar para evitar idas e vindas. Se travar, tente outra parte: às vezes uma área ainda está fechada.", "tag": "Missões", "c": "#c9922a"}, {"t": "Faça todas as subtarefas", "d": "Missões com lista de subtarefas escondem evidências extras, diálogos adicionais e até finais diferentes para a missão. Conclua todas antes de avançar o objetivo principal.", "tag": "Missões", "c": "#c9922a"}, {"t": "Salve antes de conversar", "d": "O jogo deixa salvar quase sempre, mas não durante uma conversa. Salve antes de falar com alguém para testar as respostas e ficar com a que preferir: escolhas como mostrar Orgulho ou esconder informação mudam como os personagens enxergam você.", "tag": "Decisões", "c": "#9b1c2e"}, {"t": "Aceite o adiamento no ponto sem volta", "d": "Antes de pontos sem retorno da história o jogo avisa e oferece adiar. Aceite sempre e use o tempo para explorar, pegar colecionáveis e terminar sidequests do local (exemplo: explore a casa inteira antes da leitura do testamento do pai).", "tag": "Decisões", "c": "#9b1c2e"}, {"t": "Missões com relógio", "d": "Sidequests com ícone de relógio no diário expiram ao avançar a história principal. Quando um distrito ou ato novo abrir, confira o diário antes de seguir a missão principal.", "tag": "Prazos", "c": "#9b1c2e"}, {"t": "Sidequests de NPCs recorrentes", "d": "Missões com personagens que voltam ao longo do jogo (Abaurycy, Lygia) rendem mais que XP: liberam diálogos exclusivos em missões principais e podem mudar desfechos.", "tag": "Prazos", "c": "#9b1c2e"}]}, {"type": "callout", "kind": "gold", "t": "Pontos de Taumaturgo: distribua pelas 4 Dimensões", "d": "Os primeiros níveis de cada Dimensão custam pouco (1 ponto) e abrem informação nas investigações. Concentrar tudo em uma só trava diálogos, rastros e sidequests que pedem outros valores. Os passivos podem ser trocados a qualquer hora, mas os pontos gastos em Dimensão não."}]}, {"id": "habilidades", "label": "Habilidades", "ico": "https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/skills.svg", "intro": "As habilidades se dividem em quatro Dimensões: Coração, Mente, Ação e Palavra, ligadas aos salatores que Wiktor domina. Liberar habilidades de uma Dimensão aumenta a Força dela, o que ajuda na exploração e no combate.", "blocks": [{"type": "callout", "kind": "info", "t": "No prólogo", "d": "Busque 1 nível de Força em cada Dimensão: a primeira habilidade de Mente, Ação e Palavra (a de Coração vem com o Upyr). Isso é o que permite revelar rastros de cada Dimensão e concluir o prólogo. Investigar tudo rende XP de sobra para isso."}, {"type": "table", "title": "Habilidades para buscar cedo", "cols": ["Habilidade", "Dimensão", "O que faz", "Onde encaixar"], "rows": [["<strong>Fortune</strong> <em>(Fortuna)</em>", "Mente", "50% de chance de interromper a ação do inimigo. É a primeira habilidade de Mente; pegue no prólogo.", "No primeiro Ataque Rápido, para usar sempre que vier um golpe perigoso."], ["<strong>Thief of Thought</strong> <em>(Ladrão de Pensamentos)</em>", "Ação", "Primeira de Ação. Com o Sofrimento aplicado pelo Bukavac, drena Foco extra.", "Em ataques de Desvio/Influência, para empilhar dano de Foco."], ["<strong>Action-Reaction</strong> <em>(Ação e Reação)</em>", "Coração", "Liberada ao reatar a ligação com o Upyr no prólogo. É o 2º passo da cadeia de Ataque Rápido e aceita melhorias de rank 2.", "Casa muito bem com Debilitating Wound e Icy Armor."], ["<strong>Agony</strong> <em>(Agonia)</em>", "Ação", "Novo ataque que aplica Sofrimento no alvo e em outro inimigo aleatório.", "Prepara dano passivo em grupos e ativa Thief of Thought."], ["<strong>Debilitating Wound</strong> <em>(Ferida Debilitante)</em>", "Ação", "Disponível depois do Bukavac. Aplica Sofrimento ao acertar e aumenta a vida máxima.", "Em Action-Reaction."], ["<strong>Thoughtful Development</strong> <em>(Desenvolvimento Ponderado)</em>", "Mente", "2º Ataque Planejado: muito dano, mas demora a executar. Necessário para chegar a Icy Armor.", "Compre no caminho até Icy Armor."], ["<strong>Icy Armor</strong> <em>(Armadura Gélida)</em>", "Mente", "Exige ter o Lelek. Dá um buff que reduz o dano recebido quando o ataque é usado; muito bom em lutas em grupo.", "Em Action-Reaction, para reutilizar com frequência."]]}, {"type": "table", "title": "Passivos para o começo", "cols": ["Passivo", "Efeito", "Quando usar"], "rows": [["<strong>Fortune</strong>", "50% de chance de interromper o ataque inimigo.", "Equipado no Ataque Rápido, evita dano."], ["<strong>Gamble</strong> <em>(Aposta)</em>", "60% de chance de dobrar o dano do ataque.", "Combina com seus ataques mais fortes."], ["<strong>Relaxation</strong> <em>(Relaxamento)</em>", "Recupera parte do Foco.", "Chefes que drenam Foco rápido."], ["<strong>Thief of Thought</strong>", "Se o inimigo sofre, drena 1 de Foco a mais.", "Fica útil quando você ganha o ataque de dano contínuo."], ["<strong>Perfect Efficiency</strong> <em>(Eficiência Perfeita)</em>", "O ataque causa o dano máximo possível.", "Mais uma boa opção para os ataques fortes."], ["<strong>Brutality</strong> <em>(Brutalidade)</em>", "O próximo ataque do salator causa 50% a mais de dano.", "Preparação para um salator focado em dano."], ["<strong>Lucky Chance</strong> <em>(Chance de Sorte)</em>", "60% de chance de retardar a ação do inimigo.", "Menos eficaz que Fortune, mas segue sendo um bom passivo."], ["<strong>Powerful Mind</strong> <em>(Mente Poderosa)</em>", "Você perde Foco em vez de Vida.", "Ótimo quando a vida está baixa."]]}, {"type": "note", "d": "Os nomes das habilidades aparecem em inglês, como no jogo; a tradução entre parênteses é livre, só para ajudar."}]}, {"id": "sofrimento", "label": "Build Sofrimento", "ico": "https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/bleeding-wound.svg", "intro": "O Sofrimento é dano contínuo (DOT) disponível desde o começo, pelo ataque Old Wound: de 3 a 4 de dano por rodada durante 5 rodadas. Os inimigos melhoram com o tempo, então vale combinar bem salatores e melhorias. O estado pode ser empilhado até 4 vezes e é essencial para os troféus Solução Pacífica e Sofrimento Eterno.", "blocks": [{"type": "cards", "title": "Salatores para o Sofrimento", "items": [{"t": "Bukavac", "d": "O salator-símbolo do build. Howl (rápido) e Syrmian Blow (lento) aplicam Sofrimento, e Blood Wedding causa mais dano quanto mais inimigos estiverem sofrendo. Use sempre que não precisar de um dos outros.", "tag": "Principal", "c": "#50b09a"}, {"t": "Lelek", "d": "Ótimo para tirar Foco. Somber Trill reduz 2 de Foco e ainda interrompe o ataque de quem já está sofrendo. Mournful Tones passa estados negativos de você para o inimigo, o que ajuda contra quem causa dano contínuo.", "tag": "Foco", "c": "#7a4580"}, {"t": "Upyr", "d": "Não tem ataque de Sofrimento, mas Eerie Intoxication (Embriaguez Sinistra) causa dano e cura Wiktor em cerca de metade do dano causado. Segura você vivo enquanto o build engrena; use antes de ondas de reforço.", "tag": "Cura", "c": "#9b1c2e"}]}, {"type": "callout", "kind": "warn", "t": "Traços que atrapalham", "d": "Inimigos com o traço <strong>Invulnerabilidade</strong> são imunes a estados negativos: remova o traço antes, com um ataque rápido do salator da Dimensão correspondente (o nome dele aparece na descrição do traço). Inimigos com <strong>Recuperação</strong> se curam: desative se quiser só dano; se a ideia é derrubar o Foco e finalizar rápido, dá para ignorar."}, {"type": "callout", "kind": "info", "t": "Regras das melhorias", "d": "Troque melhorias à vontade fora de combate, sem custo. As de rank 2 exigem ter encontrado e domado (com Rasputin) o salator da Dimensão correspondente; os 4 primeiros vêm da história principal. Uma melhoria de rank menor pode ir num ataque mais forte, mas o contrário não. Equipe melhorias em todos os ataques assim que puder, mesmo que não sejam as ideais."}, {"type": "table", "title": "Melhorias de rank 1", "cols": ["Melhoria", "Efeito", "Combine com"], "rows": [["<strong>Thief of Thought</strong>", "Tira 1 de Foco a mais se o alvo estiver sofrendo.", "Diversion (Desvio)."], ["<strong>Fortune</strong>", "50% de chance de interromper o ataque inimigo.", "Ataque Rápido, para esperar o golpe lento do salator."], ["<strong>Gamble</strong>", "Dano enorme contra alvo lento e com muita vida, ou última cartada em aperto.", "Ataque Planejado (use pouco: é lento e foge do plano)."], ["<strong>Lucky Chance</strong>", "60% de chance de retardar os ataques do inimigo pelo resto da luta.", "Old Wound, dando mais tempo para o Sofrimento agir."]]}, {"type": "table", "title": "Melhorias de rank 2", "cols": ["Melhoria", "Efeito", "Combine com"], "rows": [["<strong>Damage Catalyst</strong>", "+100% de dano do ataque se o alvo estiver sofrendo.", "Thoughtful Development, ataque lento que só causa dano: o bônus garantido derruba quase qualquer um."], ["<strong>Blood Rejuvenation</strong>", "Cura 4 de vida por inimigo que esteja sofrendo.", "Agony, que põe dois inimigos para sofrer no mesmo turno."], ["<strong>Debilitating Wound</strong>", "Aplica Sofrimento no alvo.", "Action-Reaction (2º Ataque Rápido): quanto antes sofrerem, melhor."], ["<strong>Sabotage</strong>", "Se o inimigo estiver sofrendo, garante a interrupção da ação ao acertar.", "Distraction: evita um golpe e ainda reduz o Foco."]]}]}, {"id": "combate", "label": "Combate", "ico": "https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/crossed-swords.svg", "intro": "Os inimigos não ficam mais fortes conforme você sobe de nível. Se uma luta parecer impossível, evite-a agora, ganhe salatores e habilidades e volte depois.", "blocks": [{"type": "cards", "title": "Fundamentos", "items": [{"t": "Foco x dano", "d": "Zerar o Foco de um inimigo o coloca em Colapso: ele fica mais vulnerável e causa menos dano, e você pode usar um ataque forte. Compare quantos turnos custa derrubar o Foco e quantos custa tirar a vida. Regra geral: quebrar Foco compensa contra inimigos fracos (pouco Foco); contra chefes, dano direto na vida.", "tag": "Núcleo", "c": "#9b1c2e"}, {"t": "Troque de salator na luta", "d": "Depois do prólogo e do 2º salator dá para trocar de salator em combate sem mudar a ordem dos turnos nem se comprometer. Upyr: dano em inimigo com vida cheia, redução de Foco e cura. Bukavac: dano em vários inimigos pelo Sofrimento. Conheça a Dimensão de cada salator: é ela que remove buffs poderosos.", "tag": "Núcleo", "c": "#9b1c2e"}, {"t": "Ajuste os passivos antes da luta", "d": "Passe o cursor sobre os inimigos antes de começar para trocar os passivos. Cada passivo vale para uma habilidade por vez, então a mesma configuração raramente serve para todas as lutas. Exemplo: Brutality num ataque para derrubar rápido o inimigo de muita vida. Aumentos de dano só em ataques diretos, não em debuffs.", "tag": "Preparo", "c": "#c9922a"}, {"t": "Remova os traços", "d": "Traços ativos (ícone à esquerda da barra de vida) dão imunidade, resistência ou cura passiva. Para remover, ataque com o salator da Dimensão indicada na descrição do traço. Priorize quem tem imunidade: é imune a estados negativos.", "tag": "Preparo", "c": "#c9922a"}, {"t": "Leia a fila de ações", "d": "A barra no topo mostra o que vai acontecer nos próximos turnos. Cancele uma ação planejada com o botão direito sobre ela quando perceber que ela vai chegar tarde ou que o inimigo mudou de posição. O trecho piscando na vida de Wiktor é o dano que está para chegar e pode mudar se você interromper inimigos.", "tag": "Preparo", "c": "#c9922a"}]}, {"type": "callout", "kind": "gold", "t": "Troféus de combate", "d": "Foco! (quebrar o foco de 25 inimigos), Não Tão Rápido (atrasar ou interromper 50), Rápido e Nervoso (escaramuça em 6 rodadas ou menos), Fábrica de Dor (1.001 de dano), Sofrimento Eterno (100 estados de Sofrimento), Por um Triz (vencer com menos de 6 de vida), Dominação Total (vencer com a vida cheia), Mãos Para Baixo (impedir um ataque inimigo) e Solução Pacífica (vencer só impondo estados). Detalhes na aba Troféus."}]}, {"id": "platina", "label": "Platina e Saves", "ico": "https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/trophy.svg", "intro": "Resumo de uma jogatina com saves estratégicos: três saves manuais cobrem todos os troféus exclusivos e os finais, sem refazer o jogo.", "blocks": [{"type": "steps", "title": "Roteiro resumido — platina em 1 jogatina", "items": [{"t": "Prólogo", "d": "Use R2 em todos os objetos do apartamento · capture Bukavac · termine o prólogo."}, {"t": "Ato I", "d": "Porto de Powiśle (Arte de Morrer) · Abaurycy (diga que não foi a Powiśle) · Preço da Amizade · ringue de Powiśle · Estão Vivos · Função Cognitiva + donuts · Cavalos no Céu (captura Morana) · capture Lelek e Veles."}, {"t": "Ato II", "d": "Praga → Krampus (prazo!) · sidequests políticas (Hora de Sair + Primeira Plana) · Universidade Volante · Aqui Vamos de Novo · Sem Medo a Nada (Djinn — SAVE ANTES) · Ambições de Argila (SAVE ANTES do Gólem) · disco de Faldjey em Algo Termina, Algo Começa."}, {"t": "Ato III", "d": "3 cartazes de Procurado · Czeslaw + Universidade Volante · SAVE ANTES de falar com Upyr na lareira → use este save para todos os finais."}]}, {"type": "cards", "title": "Saves obrigatórios e decisões críticas", "items": [{"t": "Ato II — Ambições de Argila (Gólem)", "d": "Salve antes da missão. Ficar com o Gólem dá <strong>Domar a Argila</strong> + árvore de Ação; devolver a Ariel dá <strong>Não é Minha Argila, Não é Meu Problema</strong>. Use Chapter Select para pegar o outro depois.", "tag": "Save", "c": "#9b1c2e"}, {"t": "Ato II — Sem Medo a Nada (Djinn, Mirów)", "d": "Salve antes da decisão final. Ficar com o Djinn dá <strong>Último Desejo</strong> + árvore de Coração (com o Upyr); dá-lo a Leila dá <strong>Presente a Pedido</strong>. São exclusivos.", "tag": "Save", "c": "#9b1c2e"}, {"t": "Ato II — Arte de Morrer / Amigos em Altos Lugares", "d": "Visite Abaurycy <strong>antes</strong> de ir a Powiśle e diga que não foi. Isso libera mencionar Abaurycy quando os pescadores atacarem na investigação: necessário para o troféu.", "tag": "Decisão", "c": "#c9922a"}, {"t": "Ato III — O Gambito do Diabo (ponto central)", "d": "Salve aqui antes de tudo. A escolha na lareira (Camarilla / Rasputin / Partir) libera 5 dos 6 finais. O Final 6 exige Orgulho alto: use uma 2ª passagem ou este save.", "tag": "Save", "c": "#9b1c2e"}, {"t": "Ato III — Finais da Camarilla", "d": "Depois de escolher Camarilla, salve na escada de pedra antes da gala. Impedir Wanda dá <strong>A Nova Coterie</strong>; recarregue e deixe-a agir para <strong>O Preço da Vitória</strong>.", "tag": "Save", "c": "#9b1c2e"}, {"t": "Ato III — Finais de Rasputin", "d": "Depois de escolher Rasputin, salve na escada. Apoiá-lo por completo dá <strong>Parceiro!</strong>; recarregue e traia-o para <strong>Fique Parado!</strong>. O Final 6 (<strong>Que Seja Feita Minha Vontade</strong>) exige Orgulho máximo e trair Rasputin.", "tag": "Save", "c": "#9b1c2e"}]}, {"type": "cards", "title": "Estratégia", "items": [{"t": "Orgulho: 2 jogatinas", "d": "<strong>Asas do Orgulho</strong> e o Final 6 pedem respostas de Orgulho (ícone vermelho) ao longo da campanha, o que conflita com troféus de empatia. Faça a 1ª jogatina neutra/empática com os saves estratégicos e uma 2ª, curta, com Orgulho em tudo.", "tag": "Platina", "c": "#c9922a"}, {"t": "Todos os finais em um ciclo", "d": "No save da lareira: Partir → Final 1. Camarilla → save na escada → impedir Wanda (Final 2); recarregar → deixar Wanda (Final 3). Recarregue o save da lareira → Rasputin: apoiar (Final 4); recarregar → trair (Final 5). O Final 6 fica para a 2ª jogatina.", "tag": "Platina", "c": "#c9922a"}, {"t": "Árvores de habilidade: truque dos saves", "d": "Para pegar os 4 troféus de árvore completa sem gastar os pontos de vez: acumule 10+ pontos sem gastar, salve, desbloqueie uma árvore inteira (o troféu dispara), recarregue e repita com a próxima Dimensão.", "tag": "Platina", "c": "#c9922a"}]}, {"type": "table", "title": "Salatores — todos os 7", "cols": ["Salator", "Tipo", "Como obter / efeito"], "rows": [["<strong>Bukavac</strong>", "Principal · automático", "Primeiro salator, no prólogo. Howl aplica Sofrimento. Libera a 2ª linha da árvore de Ação."], ["<strong>Lelek</strong>", "Principal · automático", "Missão “Bastardos da Noite” (Ato I). Libera a 2ª linha da árvore de Mente. Não dá para perder."], ["<strong>Veles</strong>", "Principal · automático", "Missão “Festa Reptiliana” (Ato I). Libera a 2ª linha da árvore de Palavra. Não dá para perder."], ["<strong>Morana</strong>", "Opcional · prazo Ato I/II", "Sidequests “Arte de Morrer” + “Cavalos no Céu”; exige Palavra 5. Com o Lelek, fecha a árvore de Mente e dá o troféu <strong>Situação Escorregadia</strong>."], ["<strong>Krampus</strong>", "Opcional · prazo Ato II", "Sidequest “Vara para o Herói”, em Praga; tem prazo interno. Com a Veles, fecha a árvore de Palavra e dá o troféu <strong>Alguém Vai Apanhar...</strong>."], ["<strong>Gólem</strong>", "Opcional · exclusivo Ato II", "Missão “Ambições de Argila”. Ficar: <strong>Domar a Argila</strong> + árvore de Ação. Devolver: <strong>Não é Minha Argila, Não é Meu Problema</strong>. Use save."], ["<strong>Djinn</strong>", "Opcional · exclusivo Ato II", "Sidequest “Sem Medo a Nada”, em Mirów. Ficar: <strong>Último Desejo</strong> + árvore de Coração (com o Upyr). Dar a Leila: <strong>Presente a Pedido</strong>. Use save."]]}, {"type": "note", "d": "Ordem para capturar os opcionais: Morana (Ato I, prazo rígido) → Krampus (Ato II, prazo interno) → depois decida Gólem e Djinn com save manual. Pular Morana ou Krampus fecha árvores de dimensão e os troféus ligados a elas."}]}];
 
-      const tipsGrid = document.getElementById('tips-grid');
-      let tipIdx = 0;
-      TIP_SECTIONS.forEach((sec) => {
-        // Separador de seção
-        const sep = document.createElement('div');
-        sep.style.cssText = `grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:${tipIdx === 0 ? '0' : '10px'};margin-bottom:2px`;
-        sep.innerHTML = `<span style="font-family:'Cinzel',serif;font-size:9px;color:${sec.color};letter-spacing:3px;text-transform:uppercase;white-space:nowrap">${sec.label}</span><span style="flex:1;height:1px;background:linear-gradient(90deg,${sec.color}44,transparent)"></span>`;
-        tipsGrid.appendChild(sep);
-
-        for (let i = 0; i < sec.count && tipIdx < TIPS.length; i++, tipIdx++) {
-          const t = TIPS[tipIdx];
-          const div = document.createElement('div');
-          div.className = 'tip-card';
-          div.style.borderTopColor = sec.color + '88';
-          div.innerHTML = `<span class="tip-icon">${t.icon}</span><div><div class="tip-title" style="color:${sec.color}">${t.t}</div><div class="tip-body">${t.d}</div></div>`;
-          tipsGrid.appendChild(div);
+      let dkAtual = 'inicio';
+      function dkTexto(h) { return h; }
+      function dkBloco(b) {
+        if (b.type === 'cards') {
+          return `<div class="dk-h">${b.title}</div><div class="dk-grid">${b.items.map((c) => `
+            <div class="dk-card" style="border-top-color:${c.c || 'var(--borderGold)'}">
+              ${c.tag ? `<span class="dk-tag" style="color:${c.c || 'var(--gold)'};border-color:${(c.c || '#c9922a')}55">${c.tag}</span>` : ''}
+              <div class="dk-card-t">${c.t}</div>
+              <div class="dk-card-d">${c.d}</div>
+            </div>`).join('')}</div>`;
         }
-      });
-
-      const salGrid = document.getElementById('sal-grid');
-      SALATORES.forEach((s) => {
-        const div = document.createElement('div');
-        div.className = 'sal-card';
-        const typeClass = s.type.includes('Principal') ? 'sal-main' : s.type.includes('Exclusivo') ? 'sal-excl' : 'sal-opt';
-        div.classList.add(typeClass);
-        const typeColor = s.type.includes('Principal') ? 'var(--tealLt)' : s.type.includes('Exclusivo') ? 'var(--crimsonLt)' : 'var(--gold)';
-        div.innerHTML = `<div style="font-size:26px;margin-bottom:6px">${s.icon}</div><div class="sal-name">${s.name}</div><div class="sal-type" style="color:${typeColor}">${s.type}</div><div class="sal-ability">${s.ability}</div>`;
-        salGrid.appendChild(div);
-      });
-
-      const karmaContainer = document.getElementById('karma-container');
-      KARMA_CHOICES.forEach((k) => {
-        const div = document.createElement('div');
-        div.className = 'karma-row';
-        div.innerHTML = `<div style="font-size:16px;flex-shrink:0">⚖️</div><div><div style="font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:4px">${k.ch}</div><div class="karma-ch">${k.dec}</div></div>`;
-        karmaContainer.appendChild(div);
-      });
+        if (b.type === 'table') {
+          const cols = b.cols.length;
+          const tpl = cols === 4 ? '1.2fr 0.6fr 2fr 1.6fr' : '1.2fr 2fr 1.8fr';
+          return `<div class="dk-h">${b.title}</div><div class="dk-table">
+            <div class="dk-thead" style="grid-template-columns:${tpl}">${b.cols.map((c) => `<span>${c}</span>`).join('')}</div>
+            ${b.rows.map((r) => `<div class="dk-row" style="grid-template-columns:${tpl}">${r.map((cell, i) => `<span class="dk-cell" data-l="${b.cols[i]}">${cell}</span>`).join('')}</div>`).join('')}</div>`;
+        }
+        if (b.type === 'steps') {
+          return `<div class="dk-h">${b.title}</div><div class="dk-steps">${b.items.map((it, i) => `
+            <div class="dk-step"><span class="dk-step-n">${i + 1}</span><div><div class="dk-step-t">${it.t}</div><div class="dk-step-d">${it.d.replace(/SAVE ANTES( do Gólem| de falar com Upyr na lareira)?/g, (m) => `<strong class="dk-save">${m}</strong>`)}</div></div></div>`).join('')}</div>`;
+        }
+        if (b.type === 'callout') {
+          return `<div class="dk-callout dk-${b.kind}"><div class="dk-callout-t">${b.t}</div><div class="dk-callout-d">${b.d}</div></div>`;
+        }
+        return `<div class="dk-note">${b.d}</div>`;
+      }
+      function showDica(id) {
+        dkAtual = id;
+        const sec = DICAS.find((x) => x.id === id) || DICAS[0];
+        document.querySelectorAll('#dk-nav .dk-pill').forEach((b) => b.classList.toggle('active', b.dataset.id === sec.id));
+        document.getElementById('dk-body').innerHTML = `<div class="dk-intro">${sec.intro}</div>` + sec.blocks.map(dkBloco).join('');
+      }
+      (function buildDicasNav() {
+        const nav = document.getElementById('dk-nav');
+        DICAS.forEach((sec) => {
+          const b = document.createElement('button');
+          b.className = 'dk-pill';
+          b.dataset.id = sec.id;
+          b.innerHTML = `<img class="ico" src="${sec.ico}" alt="" loading="lazy" referrerpolicy="no-referrer">${sec.label}`;
+          b.onclick = () => showDica(sec.id);
+          nav.appendChild(b);
+        });
+        showDica('inicio');
+      })();
 
       // ═══════════════════════════════════════════════════════
       // ═══════════════════════════════════════════════════════
@@ -4300,916 +4081,1040 @@
       // ═══════════════════════════════════════════════════════
 
       const COLETAVEIS = [
-        // ── ESBOÇOS (55) — fonte: guia Neoseeker; nº = ordem do menu do jogo ──
+        // ── ESBOÇOS (55) — nº = ordem em que aparecem na história ──
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Cemitério Powązki',
           num: '1/55',
-          name: 'Festa Oriental na Casa do Conde Orkowski',
+          name: 'Salão de Chocolate',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Festa Oriental na Casa do Conde Orkowski\'.',
+          seq: 1,
+          tip: 'No lado sul do Cemitério Powązki.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-powazki-cemetery-poi-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-powazki-cemetery-poi-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
           num: '2/55',
-          name: 'Cerimônia Oriental',
+          name: 'Xícara de Cacau',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Cerimônia Oriental\'.',
+          seq: 2,
+          tip: 'Térreo da casa da família (Norte Śródmieście), depois da leitura do testamento do pai.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-cup-of-cocoa-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-cup-of-cocoa-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
           num: '3/55',
-          name: 'Sessão de Terapia Brutal',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Sessão de Terapia Brutal\'.',
+          name: 'Licor de Marmelo',
+          warn: true,
+          ord: 3,
+          seq: 3,
+          tip: 'Térreo da casa da família (Norte Śródmieście), depois da leitura do testamento do pai. ⚠ Perdível: antes da leitura do testamento, conclua a busca do licor de marmelo para o tio (missão \'Mermaid City\'s Son\'); só dá para pegar na primeira vez em que você entra na casa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-quince-liquer-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-quince-liqueur-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
           num: '4/55',
-          name: 'Jogo de Carambola',
+          name: 'Xadrez',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Jogo de Carambola\'.',
+          seq: 4,
+          tip: 'No parque de Norte Śródmieście. Só aparece ao meio-dia.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-chess-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-chess-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Powiśle',
           num: '5/55',
-          name: 'Discussão sobre Arte',
+          name: 'Loja Colonial',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Discussão sobre Arte\'.',
+          seq: 5,
+          tip: 'Em Powiśle.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-colonial-store-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-colonial-store-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Powiśle',
           num: '6/55',
-          name: 'Tesouros Botânicos',
+          name: 'Casa de Lixo',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Tesouros Botânicos\'.',
+          seq: 6,
+          tip: 'Em Powiśle. A mulher só aparece de dia.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-dumpling-house-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-dumpling-house-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Powiśle',
           num: '7/55',
-          name: 'Instrumento Incomum',
+          name: 'Tocador de Balalaica',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Instrumento Incomum\'.',
+          seq: 7,
+          tip: 'Em Powiśle. O homem só aparece de manhã.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-balalaika-player-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-balalaika-player-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Powiśle',
           num: '8/55',
-          name: 'Demonstração de Fotografia ao Vivo',
+          name: 'Ringue de Lutas Secreto',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Demonstração de Fotografia ao Vivo\'.',
+          seq: 8,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Ringue de Lutas Secreto\' (Powiśle); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/secret-fighting-ring-highlighted-items-on-the-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-secret-fighting-ring-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-secret-fighting-ring-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Powiśle',
           num: '9/55',
-          name: 'Aula de Dança da Moda',
+          name: 'Noite de Adivinhação',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Aula de Dança da Moda\'.',
+          seq: 9,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Noite de Adivinhação\' (Powiśle); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/night-of-divination-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-night-of-divination-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-night-of-divination-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Cemitério Powązki',
           num: '10/55',
-          name: 'Clube de Cavalheiros',
+          name: 'Violinista',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Clube de Cavalheiros\'.',
+          seq: 10,
+          tip: 'No lado noroeste do Cemitério Powązki.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-fiddler-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-fiddler-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
           num: '11/55',
-          name: 'Histórias de Varsóvia',
+          name: 'Músico com Realejo',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Histórias de Varsóvia\'.',
+          seq: 11,
+          tip: 'Em Norte Śródmieście.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-musician-with-a-hurdy-gurdy-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-musician-with-a-hurdy-gurdy-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
           num: '12/55',
-          name: 'Exposição para Animar Corações',
+          name: 'Salão de Conhaque',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Exposição para Animar Corações\'.',
+          seq: 12,
+          tip: 'Em Norte Śródmieście.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-cognac-lounge-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-cognac-lounge-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
           num: '13/55',
-          name: 'Pandemonium Teatral',
+          name: 'Carrinho de Sorvete',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Pandemonium Teatral\'.',
+          seq: 13,
+          tip: 'Em Norte Śródmieście. Só aparece ao meio-dia.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-ice-cream-cart-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-ice-cream-cart-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
           num: '14/55',
-          name: 'Elevador de Cristal',
+          name: 'Confeitaria de Donuts',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Elevador de Cristal\'.',
+          seq: 14,
+          tip: 'Em Sul Śródmieście, do outro lado da rua do Bar London.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-doughnut-patissery-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-doughtnut-patissery-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
           num: '15/55',
-          name: 'Visita ao Balneário',
+          name: 'Tocador de Realejo',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Visita ao Balneário\'.',
+          seq: 15,
+          tip: 'Em Sul Śródmieście, do lado de fora da saída oeste da Estação de Viena.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-organ-grinder-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-organ-grinder-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
           num: '16/55',
           name: 'Aula de Desenho',
           warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Aula de Desenho\'.',
+          seq: 16,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Aula de Desenho\' (Sul Śródmieście); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/lesson-in-drawing-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-lesson-in-drawing-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-lesson-in-drawing-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
           num: '17/55',
-          name: 'Jogo de Bridge',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Jogo de Bridge\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '18/55',
-          name: 'A Beleza do Céu Noturno',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'A Beleza do Céu Noturno\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '19/55',
-          name: 'Ringue de Lutas Secreto',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Ringue de Lutas Secreto\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '20/55',
-          name: 'Noite de Adivinhação',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Noite de Adivinhação\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '21/55',
-          name: 'Arco e Aro',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Arco e Aro\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '22/55',
-          name: 'Futebol',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Futebol\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '23/55',
-          name: 'Iguaria Americana',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Iguaria Americana\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '24/55',
-          name: 'Humor Ilegal',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Humor Ilegal\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '25/55',
-          name: 'Degustação Aromática',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Degustação Aromática\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '26/55',
-          name: 'Dez Rabos Abanando',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Dez Rabos Abanando\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Segredo Urbano — missão',
-          num: '27/55',
-          name: 'Biblioteca Secreta',
-          warn: false,
-          tip: 'Obtido automaticamente durante o Segredo Urbano \'Biblioteca Secreta\'.',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Sidequest \'Vara para o Herói\'',
-          num: '50/55',
-          name: 'Fogos de Artifício de Verdade',
-          warn: false,
-          tip: 'Obtido automaticamente durante a sidequest \'Vara para o Herói\' (Rod for the Hero).',
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Segredos Urbanos e Missões',
-          local: 'Missão principal \'Bastardos da Noite\'',
-          num: '53/55',
-          name: 'Abaurycy Niedzic',
-          warn: false,
-          tip: 'Obtido automaticamente durante a missão principal \'Bastardos da Noite\'.',
-          imgs: ['Esboço/Esboço012.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście',
-          num: '28/55',
-          name: 'Salão de Conhaque',
-          warn: false,
-          tip: 'Em Norte Śródmieście.',
-          imgs: ['Esboço/Esboço07.jpg', 'Esboço/Esboço007.jpg', 'https://cdn.staticneo.com/ew/1/15/Tt_070.jpg', 'https://cdn.staticneo.com/ew/2/2e/Tt_071.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście — parque',
-          num: '29/55',
-          name: 'Xadrez',
-          warn: false,
-          tip: 'No parque de Norte Śródmieście. Só aparece ao meio-dia.',
-          imgs: ['Esboço/Esboço04.jpg', 'Esboço/Esboço004.jpg', 'https://cdn.staticneo.com/ew/9/92/Tt_049.jpg', 'https://cdn.staticneo.com/ew/0/06/Tt_050.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście',
-          num: '30/55',
-          name: 'Carrinho de Sorvete',
-          warn: false,
-          tip: 'Em Norte Śródmieście. Só aparece ao meio-dia.',
-          imgs: ['Esboço/Esboço06.jpg', 'Esboço/Esboço006.jpg', 'https://cdn.staticneo.com/ew/d/d4/Tt_066.jpg', 'https://cdn.staticneo.com/ew/c/c7/Tt_067.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście',
-          num: '31/55',
-          name: 'Músico com Realejo',
-          warn: false,
-          tip: 'Em Norte Śródmieście.',
-          imgs: ['Esboço/Esboço05.jpg', 'Esboço/Esboço005.jpg', 'https://cdn.staticneo.com/ew/4/4e/Tt_053.jpg', 'https://cdn.staticneo.com/ew/e/e2/Tt_054.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście — Casa da Família Szulski',
-          num: '51/55',
-          name: 'Licor de Marmelo',
-          warn: true,
-          ord: 10,
-          tip: 'Dentro da residência Szulski. ⚠ Perdível: só dá para pegar na primeira vez em que você entra na casa, durante a missão principal \'Mermaid City\'s Son\'.',
-          imgs: ['Esboço/Esboço02.jpg', 'Esboço/Esboço002.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście — Casa da Família Szulski',
-          num: '52/55',
-          name: 'Xícara de Cacau',
-          warn: false,
-          tip: 'Dentro da residência Szulski.',
-          imgs: ['Esboço/Esboço03.jpg', 'Esboço/Esboço003.jpg', 'https://cdn.staticneo.com/ew/4/4c/Tt_044.jpg', 'https://cdn.staticneo.com/ew/5/55/Tt_045.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — em frente ao Bar London',
-          num: '32/55',
-          name: 'Confeitaria de Donuts',
-          warn: false,
-          tip: 'Em Sul Śródmieście, do outro lado da rua do Bar London.',
-          imgs: ['Esboço/Esboço13.jpg', 'Esboço/Esboço013.jpg', 'https://cdn.staticneo.com/ew/4/47/Tt_127.jpg', 'https://cdn.staticneo.com/ew/f/fd/Tt_128.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — Hotel Imperial',
-          num: '33/55',
-          name: 'Exposição de Pássaros Exóticos',
-          warn: false,
-          tip: 'Dentro do Hotel Imperial, em Sul Śródmieście.',
-          imgs: ['Esboço/Esboço09.jpg', 'Esboço/Esboço009.jpg', 'https://cdn.staticneo.com/ew/c/c1/Tt_493.jpg', 'https://cdn.staticneo.com/ew/2/20/Tt_084.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — Estação de Viena',
-          num: '34/55',
-          name: 'Tocador de Realejo',
-          warn: false,
-          tip: 'Em Sul Śródmieście, do lado de fora da saída oeste da Estação de Viena.',
-          imgs: ['https://cdn.staticneo.com/ew/e/e5/Tt_133.jpg', 'https://cdn.staticneo.com/ew/5/5d/Tt_134.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — bar Elysium',
-          num: '49/55',
           name: 'Absinto',
           warn: false,
-          tip: 'Dentro do bar Elysium, a nordeste do Bar London, em Sul Śródmieście.',
-          imgs: ['Esboço/Esboço11.jpg', 'Esboço/Esboço011.jpg', 'https://cdn.staticneo.com/ew/1/10/Tt_121.jpg', 'https://cdn.staticneo.com/ew/5/5e/Tt_122.jpg'],
+          seq: 17,
+          tip: 'Dentro do bar Elysium, em Sul Śródmieście, durante a missão \'Bastardos da Noite\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-absinthe-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-absinthe-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — Hotel Imperial',
-          num: '54/55',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '18/55',
+          name: 'Abaurycy Niedzic',
+          warn: true,
+          ord: 18,
+          seq: 18,
+          tip: 'No Elysium (Sul Śródmieście), durante a missão \'Bastardos da Noite\'. ⚠ Vá ao Elysium falar com Abaurycy antes de \'Lock, Stock, and Barrel\'.',
+          imgs: ['https://cdn.staticneo.com/ew/a/a4/Tt_123.jpg'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '19/55',
+          name: 'Exposição de Pássaros Exóticos',
+          warn: true,
+          ord: 19,
+          seq: 19,
+          tip: 'Dentro do Hotel Imperial, em Sul Śródmieście, durante a missão \'Festa Reptiliana\'. ⚠ Pode estar lá só enquanto a missão estiver em andamento.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-exotic-bird-exhibition-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-exotic-bird-exhibition-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '20/55',
           name: 'Soirée',
           warn: true,
           ord: 20,
-          tip: 'Dentro do Hotel Imperial, em Sul Śródmieście. ⚠ Perdível: só durante a missão principal \'Festa Reptiliana\' (Reptilian Bash), quando o grupo entra na Suíte 237.',
-          imgs: ['Esboço/Esboço10.jpg', 'Esboço/Esboço010.jpg', 'https://cdn.staticneo.com/ew/6/66/Tt_085.jpg', 'https://cdn.staticneo.com/ew/6/6e/Tt_086.jpg'],
+          seq: 20,
+          tip: 'Dentro do Hotel Imperial (Sul Śródmieście). ⚠ Perdível: só durante a missão principal \'Festa Reptiliana\' (Reptilian Bash), quando o grupo entra na Suíte 237.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-soiree-map-sketch-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-soiree-location-sketch-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Cemitério Powązki',
-          local: 'Cemitério Powązki — lado sul',
-          num: '35/55',
-          name: 'Salão de Chocolate',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '21/55',
+          name: 'Histórias de Varsóvia',
           warn: false,
-          tip: 'No lado sul do Cemitério Powązki.',
-          imgs: ['Esboço/Esboço01.jpg', 'Esboço/Esboço001.jpg', 'https://cdn.staticneo.com/ew/b/bf/Tt_034.jpg', 'https://cdn.staticneo.com/ew/2/2e/Tt_035.jpg'],
+          seq: 21,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Histórias de Varsóvia\' (Sul Śródmieście); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/tales-of-warsaw-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-tales-of-warsaw-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-tales-of-warsaw-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Cemitério Powązki',
-          local: 'Cemitério Powązki — lado noroeste',
-          num: '36/55',
-          name: 'Violinista',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
+          num: '22/55',
+          name: 'Cerimônia Oriental',
           warn: false,
-          tip: 'No lado noroeste do Cemitério Powązki.',
-          imgs: ['Esboço/Esboço08.jpg', 'Esboço/Esboço008.jpg', 'https://cdn.staticneo.com/ew/2/2b/Tt_078.jpg', 'https://cdn.staticneo.com/ew/b/be/Tt_079.jpg'],
+          seq: 22,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Cerimônia Oriental\' (Norte Śródmieście); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/exotic-ceremony-all-documents-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-exotic-ceremony-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-exotic-ceremony-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Powiśle',
+          ato: 'Ato 1',
+          local: 'Cemitério Powązki',
+          num: '23/55',
+          name: 'Aula de Dança da Moda',
+          warn: false,
+          seq: 23,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Aula de Dança da Moda\' (Cemitério Powązki); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-lesson-in-trendy-dance-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-lesson-in-trendy-dance-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 1',
+          local: 'Cemitério Powązki',
+          num: '24/55',
+          name: 'Demonstração de Fotografia ao Vivo',
+          warn: false,
+          seq: 24,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Demonstração de Fotografia ao Vivo\' (Cemitério Powązki); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-live-photography-demonstration-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-live-photography-demonstration-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
+          num: '25/55',
+          name: 'Festa Oriental na Casa do Conde Orkowski',
+          warn: false,
+          seq: 25,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Festa Oriental na Casa do Conde Orkowski\' (Norte Śródmieście); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/oriental-party-at-the-counts-all-documents-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-oriental-party-at-the-counts-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-oriental-party-at-the-counts-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '26/55',
+          name: 'Exposição para Animar Corações',
+          warn: false,
+          seq: 26,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Exposição para Animar Corações\' (Sul Śródmieście); aparece como estrela no mapa.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/exhibition-to-lift-hearts-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-exhibition-to-lift-hearts-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-exhibition-to-lift-hearts-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 1',
           local: 'Powiśle',
-          num: '46/55',
-          name: 'Loja Colonial',
-          warn: false,
-          tip: 'Em Powiśle.',
-          imgs: ['https://cdn.staticneo.com/ew/5/53/Tt_207.jpg', 'https://cdn.staticneo.com/ew/1/14/Tt_208.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Powiśle',
-          local: 'Powiśle',
-          num: '47/55',
-          name: 'Casa de Lixo',
-          warn: false,
-          tip: 'Em Powiśle. A mulher só aparece de dia.',
-          imgs: ['https://cdn.staticneo.com/ew/4/4e/Tt_205.jpg', 'https://cdn.staticneo.com/ew/4/49/Tt_206.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Powiśle',
-          local: 'Powiśle',
-          num: '48/55',
-          name: 'Tocador de Balalaica',
-          warn: false,
-          tip: 'Em Powiśle. O homem só aparece de manhã.',
-          imgs: ['https://cdn.staticneo.com/ew/2/27/Tt_200.jpg', 'https://cdn.staticneo.com/ew/c/c6/Tt_201.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Powiśle',
-          local: 'Powiśle — Dungeon',
-          num: '55/55',
+          num: '27/55',
           name: 'Lutas no Calabouço',
           warn: true,
-          ord: 30,
-          tip: 'Em Powiśle, dentro do Dungeon. ⚠ Perdível: há momentos em que não dá para entrar nesse prédio.',
-          imgs: ['Esboço/Esboço25.jpg', 'Esboço/Esboço025.jpg', 'https://cdn.staticneo.com/ew/1/1e/Tt_179.jpg', 'https://cdn.staticneo.com/ew/1/19/Tt_180.jpg'],
+          ord: 27,
+          seq: 27,
+          tip: 'Em Powiśle, dentro do Dungeon, durante a missão \'To Dust, You Shall Return\'. ⚠ Pode estar lá só durante a missão, ou só depois de vencer as 3 lutas do ringue.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-fights-in-the-dungeon-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-fights-in-the-dungeon-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Praga',
-          local: 'Praga',
-          num: '39/55',
-          name: 'Acordeonista',
-          warn: false,
-          tip: 'Em Praga.',
-          imgs: ['https://cdn.staticneo.com/ew/9/92/Tt_434.jpg', 'https://cdn.staticneo.com/ew/5/56/Tt_435.jpg'],
-        },
-        {
-          cat: 'esbocos',
-          ato: 'Porto Praga',
+          ato: 'Ato 2',
           local: 'Porto Praga',
-          num: '37/55',
+          num: '28/55',
+          name: 'Iguaria Americana',
+          warn: false,
+          seq: 28,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Iguaria Americana\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/american-delicacy-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-american-delicacy-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-american-delicacy-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Porto Praga',
+          num: '29/55',
+          name: 'Humor Ilegal',
+          warn: false,
+          seq: 29,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Humor Ilegal\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/illegal-humor-all-items-on-the-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-illegal-humor-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-illegal-humor-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Porto Praga',
+          num: '30/55',
+          name: 'Degustação Aromática',
+          warn: false,
+          seq: 30,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Degustação Aromática\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/fragrant-tasting-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-fragrant-tasting-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-fragrant-tasting-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Porto Praga',
+          num: '31/55',
           name: 'Frutas Exóticas',
           warn: false,
+          seq: 31,
           tip: 'Em Porto Praga.',
-          imgs: ['https://cdn.staticneo.com/ew/8/89/Tt_458.jpg', 'https://cdn.staticneo.com/ew/f/f1/Tt_457.jpg'],
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-exotic-fruit-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-exotic-fruit-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Porto Praga',
+          ato: 'Ato 2',
           local: 'Porto Praga',
-          num: '38/55',
+          num: '32/55',
+          name: 'Fogos de Artifício de Verdade',
+          warn: true,
+          ord: 32,
+          seq: 32,
+          tip: 'Em Porto Praga. ⚠ É uma missão secreta, \'Vara para o Herói\' (Rod for the Hero), descoberta a partir do Segredo Urbano dos Fogos de Artifício — a missão tem prazo.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/the-real-fireworks-all-items-on-the-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-the-real-fireworks-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-the-real-fireworks-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Porto Praga',
+          num: '33/55',
           name: 'Pesca',
           warn: false,
+          seq: 33,
           tip: 'Em Porto Praga.',
-          imgs: ['https://cdn.staticneo.com/ew/f/fa/Tt_455.jpg', 'https://cdn.staticneo.com/ew/d/d6/Tt_456.jpg'],
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-fishing-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-fishing-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki — bar Berk Rotblitz',
+          ato: 'Ato 2',
+          local: 'Cemitério Powązki',
+          num: '34/55',
+          name: 'Clube de Cavalheiros',
+          warn: false,
+          seq: 34,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Clube de Cavalheiros\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/gentlemens-club-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-gentlemens-house-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-gentlemens-house-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Norte Śródmieście',
+          num: '35/55',
+          name: 'Sessão de Terapia Brutal',
+          warn: false,
+          seq: 35,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Sessão de Terapia Brutal\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/brutal-therapy-session-all-documents-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-brutal-therapy-session-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-brutal-therapy-session-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Norte Śródmieście',
+          num: '36/55',
+          name: 'Discussão sobre Arte',
+          warn: false,
+          seq: 36,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Discussão sobre Arte\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-discussion-about-art-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-discussion-about-art-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Norte Śródmieście',
+          num: '37/55',
+          name: 'Instrumento Incomum',
+          warn: false,
+          seq: 37,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Instrumento Incomum\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/unusual-instrument-all-documents-location-on-the-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-unusual-instrument-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-unusual-instrument-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Norte Śródmieście',
+          num: '38/55',
+          name: 'Tesouros Botânicos',
+          warn: false,
+          seq: 38,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Tesouros Botânicos\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/botanical-treasures-all-documents-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-botanic-treasures-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-botanic-treasures-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Norte Śródmieście',
+          num: '39/55',
+          name: 'Jogo de Carambola',
+          warn: false,
+          seq: 39,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Jogo de Carambola\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/game-of-charom-all-documents-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-game-of-carom-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-game-of-carom-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Powiśle',
+          num: '40/55',
+          name: 'Futebol',
+          warn: false,
+          seq: 40,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Futebol\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/football-all-items-on-the-map-overview-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-football-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-football-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Powiśle',
+          num: '41/55',
+          name: 'Arco e Aro',
+          warn: false,
+          seq: 41,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Arco e Aro\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/hoop-rolling-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-hoop-rolling-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-hoop-rolling-sketch-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Sul Śródmieście',
+          num: '42/55',
+          name: 'Visita ao Balneário',
+          warn: false,
+          seq: 42,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Visita ao Balneário\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/visit-to-the-bathhouse-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-visit-to-the-bathhouse-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-visit-to-the-bathhouse-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Sul Śródmieście',
           num: '43/55',
-          name: 'Cervejaria',
+          name: 'Elevador de Cristal',
           warn: false,
-          tip: 'Dentro do bar Berk Rotblitz, no lado noroeste do mapa do Bazar Różycki.',
-          imgs: ['https://cdn.staticneo.com/ew/a/a9/Tt_531.jpg', 'https://cdn.staticneo.com/ew/c/c6/Tt_532.jpg'],
+          seq: 43,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Elevador de Cristal\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/crystal-elevator-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-crystal-elevator-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-crystal-elevator-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki — área cercada, lado leste',
+          ato: 'Ato 2',
+          local: 'Sul Śródmieście',
           num: '44/55',
-          name: 'Banca de Livros — Lendo um Livro de Poesia',
+          name: 'Pandemonium Teatral',
           warn: false,
-          tip: 'Na área cercada do lado leste do mapa do Bazar Różycki. Só aparece de manhã.',
-          imgs: ['https://cdn.staticneo.com/ew/7/7d/Tt_533.jpg', 'https://cdn.staticneo.com/ew/7/7b/Tt_534.jpg'],
+          seq: 44,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Pandemonium Teatral\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/theatrical-pandemonium-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-theatrical-pandemonium-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-theatrical-pandemonium-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki',
+          ato: 'Ato 2',
+          local: 'Praga',
           num: '45/55',
+          name: 'Acordeonista',
+          warn: false,
+          seq: 45,
+          tip: 'Em Praga.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-accordeonist-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-accordeonist-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '46/55',
           name: 'Barraca de Soda',
           warn: false,
+          seq: 46,
           tip: 'No Bazar Różycki.',
-          imgs: ['Esboço/Esboço028.jpg', 'Esboço/Esboço0028.jpg', 'https://cdn.staticneo.com/ew/0/05/Tt_376.jpg', 'https://cdn.staticneo.com/ew/1/13/Tt_377.jpg'],
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-soda-stall-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-soda-stall-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Mirów',
-          local: 'Mirów — lado norte-noroeste',
-          num: '40/55',
-          name: 'Barraca de Challah',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '47/55',
+          name: 'Cervejaria',
           warn: false,
-          tip: 'No lado norte-noroeste de Mirów. Só aparece de dia (na fonte, foi obtido ao meio-dia).',
-          imgs: ['https://cdn.staticneo.com/ew/7/70/Tt_539.jpg', 'https://cdn.staticneo.com/ew/d/dd/Tt_540.jpg'],
+          seq: 47,
+          tip: 'Dentro do bar Berk Rotblitz, no lado noroeste do mapa do Bazar Różycki.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-beerhouse-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-beerhouse-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Mirów',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '48/55',
+          name: 'Dez Rabos Abanando',
+          warn: false,
+          seq: 48,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Dez Rabos Abanando\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/ten-wagging-tails-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-ten-wagging-tails-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-ten-wagging-tails-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '49/55',
+          name: 'Biblioteca Secreta',
+          warn: false,
+          seq: 49,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Biblioteca Secreta\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/secret-library-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-secret-library-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-secret-library-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '50/55',
+          name: 'Banca de Livros — Lendo um Livro de Poesia',
+          warn: false,
+          seq: 50,
+          tip: 'Na área cercada do lado leste do mapa do Bazar Różycki. Só aparece de manhã.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-book-stall-reading-a-poetry-book-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-book-stall-reading-a-poetry-book-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
           local: 'Mirów',
-          num: '41/55',
+          num: '51/55',
           name: 'Vendedor de Laranjas',
           warn: false,
+          seq: 51,
           tip: 'Em Mirów.',
-          imgs: ['Esboço/Esboço026.jpg', 'Esboço/Esboço0026.jpg', 'https://cdn.staticneo.com/ew/a/a8/Tt_330.jpg', 'https://cdn.staticneo.com/ew/4/4b/Tt_331.jpg'],
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-orange-seller-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-orange-seller-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
           cat: 'esbocos',
-          ato: 'Mirów',
+          ato: 'Ato 2',
           local: 'Mirów',
-          num: '42/55',
+          num: '52/55',
+          name: 'Barraca de Challah',
+          warn: false,
+          seq: 52,
+          tip: 'No lado norte-noroeste de Mirów. Só aparece de dia (na fonte, foi obtido ao meio-dia).',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-challah-stall-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-challah-stall-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Mirów',
+          num: '53/55',
           name: 'Barraca de Doces',
           warn: false,
+          seq: 53,
           tip: 'Em Mirów.',
-          imgs: ['Esboço/Esboço027.jpg', 'Esboço/Esboço0027.jpg', 'https://cdn.staticneo.com/ew/c/c1/Tt_337.jpg', 'https://cdn.staticneo.com/ew/7/74/Tt_338.jpg'],
-        },
-        // ── GRAVAÇÕES DE GRAMOFONE (8) — nº = ordem do menu ──
-        {
-          cat: 'gramofone',
-          ato: 'Powiśle',
-          local: 'Powiśle — Dungeon (prédio das lutas de arena)',
-          num: '1/8',
-          name: 'C. Debussy — Arabesque nº 1',
-          warn: true,
-          ord: 30,
-          tip: 'Na sala dos funcionários, dentro do Dungeon (prédio das lutas de arena), em Powiśle. ⚠ O prédio nem sempre pode ser acessado — pegue quando estiver aberto.',
-          imgs: ['Images/Gramofone05.jpg', 'Images/Gramofone005.jpg', 'https://cdn.staticneo.com/ew/b/b5/Tt_181.jpg', 'https://cdn.staticneo.com/ew/6/68/Tt_182.jpg'],
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/1-candy-stall-sketch-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-candy-stall-sketch-location-all-55-sketches-the-thaumaturge.webp'],
         },
         {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Mirów',
+          num: '54/55',
+          name: 'Jogo de Bridge',
+          warn: false,
+          seq: 54,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'Jogo de Bridge\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/a-game-of-bridge-all-items-on-the-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-a-game-of-bridge-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-a-game-of-bridge-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        {
+          cat: 'esbocos',
+          ato: 'Ato 2',
+          local: 'Mirów',
+          num: '55/55',
+          name: 'A Beleza do Céu Noturno',
+          warn: false,
+          seq: 55,
+          tip: 'Obtido automaticamente durante o Segredo Urbano \'A Beleza do Céu Noturno\'.',
+          imgs: ['https://camzillasmom.com/wp-content/uploads/2026/10/the-beauty-of-the-night-all-items-overview-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/1-the-beauty-of-the-night-map-all-55-sketches-the-thaumaturge.webp', 'https://camzillasmom.com/wp-content/uploads/2026/10/2-the-beauty-of-the-night-location-all-55-sketches-the-thaumaturge.webp'],
+        },
+        // ── GRAVAÇÕES DE GRAMOFONE (8) ──
+        {
           cat: 'gramofone',
-          ato: 'Norte Śródmieście',
+          ato: 'Ato 1',
           local: 'Norte Śródmieście — Casa da Família Szulski',
-          num: '2/8',
+          num: '1/8',
           name: 'F. Chopin — Noturno em Si bemol menor, Op. 9, Nº 1',
           warn: false,
-          tip: 'Dentro da casa de Wiktor, no escritório do pai.',
-          imgs: ['Images/gramofone01.jpg', 'Images/gramofone001.jpg', 'https://cdn.staticneo.com/ew/7/79/Tt_041.jpg', 'https://cdn.staticneo.com/ew/e/e1/Tt_042.jpg'],
+          seq: 1,
+          tip: 'No primeiro andar da casa da família (escritório do pai), em Norte Śródmieście.',
+          imgs: ['https://cdn.staticneo.com/ew/7/79/Tt_041.jpg', 'https://cdn.staticneo.com/ew/e/e1/Tt_042.jpg'],
         },
         {
           cat: 'gramofone',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — Hotel Imperial (Suíte 237)',
-          num: '3/8',
-          name: 'F. Chopin — Mazurca em Dó sustenido menor, Op. 6, Nº 2',
-          warn: false,
-          tip: 'Dentro da Suíte 237 do Hotel Imperial — a mesma suíte da Soirée (missão \'Festa Reptiliana\').',
-          imgs: ['Images/gramofone03.jpg', 'Images/gramofone003.jpg', 'https://cdn.staticneo.com/ew/c/cc/Tt_088.jpg', 'https://cdn.staticneo.com/ew/5/58/Tt_089.jpg'],
-        },
-        {
-          cat: 'gramofone',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście — Bar London',
-          num: '4/8',
-          name: 'S. Joplin — Maple Leaf Rag',
-          warn: false,
-          tip: 'Dentro do Bar London, em Sul Śródmieście.',
-          imgs: ['Images/gramofone04.jpg', 'Images/gramofone004.jpg', 'https://cdn.staticneo.com/ew/8/86/Tt_114.jpg', 'https://cdn.staticneo.com/ew/f/fb/Tt_115.jpg'],
-        },
-        {
-          cat: 'gramofone',
-          ato: 'Porto Praga',
-          local: 'Porto Praga — galpão ao norte',
-          num: '5/8',
-          name: 'C. Debussy — Golliwogg\'s Cakewalk',
-          warn: false,
-          tip: 'Dentro do galpão no lado norte de Porto Praga.',
-          imgs: ['Images/Gramofone06.jpg', 'Images/Gramofone006.jpg', 'https://cdn.staticneo.com/ew/a/a8/Tt_183.jpg', 'https://cdn.staticneo.com/ew/3/32/Tt_184.jpg'],
-        },
-        {
-          cat: 'gramofone',
-          ato: 'Cemitério Powązki',
-          local: 'Cemitério Powązki — casa de Rasputin',
-          num: '6/8',
+          ato: 'Ato 1',
+          local: 'Cemitério Powązki — apartamento dos Nadarzyński',
+          num: '2/8',
           name: 'M. Mussorgsky — Tuileries',
           warn: false,
-          tip: 'Dentro da casa onde Rasputin mora.',
-          imgs: ['Images/gramofone02.jpg', 'Images/gramofone002.jpg', 'https://cdn.staticneo.com/ew/9/97/Tt_100.jpg', 'https://cdn.staticneo.com/ew/4/42/Tt_101.jpg'],
+          seq: 2,
+          tip: 'No apartamento dos Nadarzyński, no Cemitério Powązki.',
+          imgs: ['https://cdn.staticneo.com/ew/9/97/Tt_100.jpg', 'https://cdn.staticneo.com/ew/4/42/Tt_101.jpg'],
         },
         {
           cat: 'gramofone',
-          ato: 'Mirów',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście — Bar London',
+          num: '3/8',
+          name: 'S. Joplin — Maple Leaf Rag',
+          warn: true,
+          ord: 16,
+          seq: 3,
+          tip: 'Dentro do Bar London, em Sul Śródmieście. ⚠ Só dá para pegar enquanto você está na área dos funcionários, durante a missão em que entra lá.',
+          imgs: ['https://cdn.staticneo.com/ew/8/86/Tt_114.jpg', 'https://cdn.staticneo.com/ew/f/fb/Tt_115.jpg'],
+        },
+        {
+          cat: 'gramofone',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście — Hotel Imperial (Suíte 237)',
+          num: '4/8',
+          name: 'F. Chopin — Mazurca em Dó sustenido menor, Op. 6, Nº 2',
+          warn: false,
+          seq: 4,
+          tip: 'Dentro da Suíte 237 do Hotel Imperial — a mesma suíte da Soirée (missão \'Festa Reptiliana\').',
+          imgs: ['https://cdn.staticneo.com/ew/c/cc/Tt_088.jpg', 'https://cdn.staticneo.com/ew/5/58/Tt_089.jpg'],
+        },
+        {
+          cat: 'gramofone',
+          ato: 'Ato 1',
+          local: 'Powiśle — Dungeon (prédio das lutas de arena)',
+          num: '5/8',
+          name: 'C. Debussy — Arabesque nº 1',
+          warn: true,
+          ord: 26,
+          seq: 5,
+          tip: 'Na sala dos funcionários do Dungeon, em Powiśle, durante \'To Dust, You Shall Return\'. ⚠ Só dá para pegar enquanto você está na área dos funcionários, nessa missão.',
+          imgs: ['https://cdn.staticneo.com/ew/b/b5/Tt_181.jpg', 'https://cdn.staticneo.com/ew/6/68/Tt_182.jpg'],
+        },
+        {
+          cat: 'gramofone',
+          ato: 'Ato 1',
+          local: 'Porto Praga — galpão',
+          num: '6/8',
+          name: 'C. Debussy — Golliwogg\'s Cakewalk',
+          warn: false,
+          seq: 6,
+          tip: 'No galpão de Porto Praga, durante \'To Dust, You Shall Return\'.',
+          imgs: ['https://cdn.staticneo.com/ew/a/a8/Tt_183.jpg', 'https://cdn.staticneo.com/ew/3/32/Tt_184.jpg'],
+        },
+        {
+          cat: 'gramofone',
+          ato: 'Ato 2',
           local: 'Mirów — escritório do rabino, Sinagoga Nożyk',
           num: '7/8',
           name: 'M. Warshawsky — Oyfn Pripetshik',
           warn: true,
-          ord: 40,
-          tip: 'No escritório do rabino, na Sinagoga Nożyk, em Mirów. ⚠ O guia anterior do site restringia o acesso ao escritório à missão \'All Our Curses\'; a fonte Neoseeker não confirma essa restrição — não saia da missão sem pegar.',
-          imgs: ['Images/Gramofone07.jpg', 'Images/Gramofone007.jpg', 'https://cdn.staticneo.com/ew/6/6c/Tt_311.jpg', 'https://cdn.staticneo.com/ew/4/4e/Tt_312.jpg'],
+          ord: 100,
+          seq: 7,
+          tip: 'No escritório do rabino, na Sinagoga Nożyk, em Mirów, durante a missão \'All Our Curses\'. ⚠ Só dá para pegar enquanto você está no escritório, durante a missão.',
+          imgs: ['https://cdn.staticneo.com/ew/6/6c/Tt_311.jpg', 'https://cdn.staticneo.com/ew/4/4e/Tt_312.jpg'],
         },
         {
           cat: 'gramofone',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki — Apartamento de Faldjey',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki — apartamento de Faldjey',
           num: '8/8',
           name: 'E. Satie — Gymnopédie',
           warn: true,
-          ord: 50,
-          tip: 'No apartamento de Faldjey. ⚠ Perdível: só dá para entrar durante a missão principal \'Algo Termina, Algo Começa\' — não saia sem pegar.',
-          imgs: ['Images/Gramofone08.jpg', 'Images/Gramofone008.jpg', 'https://cdn.staticneo.com/ew/b/b6/Tt_581.jpg', 'https://cdn.staticneo.com/ew/3/31/Tt_580.jpg'],
+          ord: 101,
+          seq: 8,
+          tip: 'No apartamento de Faldjey, no Bazar Różycki, durante \'Algo Termina, Algo Começa\'. ⚠ Perdível: não saia da missão sem pegar (há relato de jogadores de que ainda dá para pegar no Ato III seguindo com a coterie).',
+          imgs: ['https://cdn.staticneo.com/ew/b/b6/Tt_581.jpg', 'https://cdn.staticneo.com/ew/3/31/Tt_580.jpg'],
         },
-        // ── FOTOS ESTEREOSCÓPICAS (17) — nº = ordem do menu; sem perdíveis ──
+        // ── FOTOS ESTEREOSCÓPICAS (17) ──
         {
           cat: 'fotos',
-          ato: 'Norte Śródmieście',
+          ato: 'Ato 1',
           local: 'Norte Śródmieście',
           num: '1/17',
-          name: 'Estação de Viena',
-          warn: false,
-          tip: 'No canto sudoeste de Norte Śródmieście. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph02.jpg', 'Images/StereoscopicPhotograph002.jpg', 'https://cdn.staticneo.com/ew/3/31/Tt_055.jpg', 'https://cdn.staticneo.com/ew/c/cf/Tt_056.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście',
-          num: '2/17',
           name: 'Hotel Imperial',
           warn: false,
+          seq: 1,
           tip: 'Em Norte Śródmieście, perto da casa de Wiktor. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph01.jpg', 'Images/StereoscopicPhotograph001.jpg', 'https://cdn.staticneo.com/ew/b/b7/Tt_047.jpg', 'https://cdn.staticneo.com/ew/6/6b/Tt_048.jpg'],
+          imgs: ['https://cdn.staticneo.com/ew/b/b7/Tt_047.jpg', 'https://cdn.staticneo.com/ew/6/6b/Tt_048.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Cemitério Powązki',
-          local: 'Cemitério Powązki',
-          num: '3/17',
-          name: 'Bar London',
-          warn: false,
-          tip: 'No Cemitério Powązki, na bifurcação do caminho. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph05.jpg', 'Images/StereoscopicPhotograph005.jpg', 'https://cdn.staticneo.com/ew/0/03/Tt_080.jpg', 'https://cdn.staticneo.com/ew/5/50/Tt_081.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Norte Śródmieście',
+          ato: 'Ato 1',
           local: 'Norte Śródmieście',
-          num: '4/17',
+          num: '2/17',
+          name: 'Estação de Viena',
+          warn: false,
+          seq: 2,
+          tip: 'No canto sudoeste de Norte Śródmieście. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/3/31/Tt_055.jpg', 'https://cdn.staticneo.com/ew/c/cf/Tt_056.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
+          num: '3/17',
           name: 'O Correio de Varsóvia',
           warn: false,
+          seq: 3,
           tip: 'Cabine pequena em Norte Śródmieście, no lado oeste do mapa. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph03.jpg', 'Images/StereoscopicPhotograph003.jpg', 'https://cdn.staticneo.com/ew/8/8f/Tt_063.jpg', 'https://cdn.staticneo.com/ew/9/98/Tt_064.jpg'],
+          imgs: ['https://cdn.staticneo.com/ew/8/8f/Tt_063.jpg', 'https://cdn.staticneo.com/ew/9/98/Tt_064.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście',
-          num: '5/17',
-          name: 'Casa da Família Szulski',
-          warn: false,
-          tip: 'Cabine em Sul Śródmieście, a leste da delegacia. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph09.jpg', 'Images/StereoscopicPhotograph009.jpg', 'https://cdn.staticneo.com/ew/5/56/Tt_145.jpg', 'https://cdn.staticneo.com/ew/5/51/Tt_146.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście',
-          num: '6/17',
-          name: 'Praça Verde',
-          warn: false,
-          tip: 'Cabine em Sul Śródmieście, no lado nordeste do mapa. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph06.jpg', 'Images/StereoscopicPhotograph006.jpg', 'https://cdn.staticneo.com/ew/1/12/Tt_119.jpg', 'https://cdn.staticneo.com/ew/3/3e/Tt_120.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście',
-          num: '7/17',
-          name: 'Igreja Luterana da Santíssima Trindade',
-          warn: false,
-          tip: 'Em Sul Śródmieście, ao sul do Hotel Imperial. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph08.jpg', 'Images/StereoscopicPhotograph008.jpg', 'https://cdn.staticneo.com/ew/8/88/Tt_138.jpg', 'https://cdn.staticneo.com/ew/5/5f/Tt_139.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Norte Śródmieście',
+          ato: 'Ato 1',
           local: 'Norte Śródmieście',
-          num: '8/17',
+          num: '4/17',
           name: 'Cemitério Powązki',
           warn: false,
+          seq: 4,
           tip: 'Cabine no lado nordeste de Norte Śródmieście. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph04.jpg', 'Images/StereoscopicPhotograph004.jpg', 'https://cdn.staticneo.com/ew/0/03/Tt_068.jpg', 'https://cdn.staticneo.com/ew/0/04/Tt_069.jpg'],
+          imgs: ['https://cdn.staticneo.com/ew/0/03/Tt_068.jpg', 'https://cdn.staticneo.com/ew/0/04/Tt_069.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki',
-          num: '9/17',
-          name: 'Porto Praga',
+          ato: 'Ato 1',
+          local: 'Cemitério Powązki',
+          num: '5/17',
+          name: 'Bar London',
           warn: false,
-          tip: 'Cabine no lado sul do Bazar Różycki. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph015.jpg', 'Images/StereoscopicPhotograph0015.jpg', 'https://cdn.staticneo.com/ew/4/40/Tt_381.jpg', 'https://cdn.staticneo.com/ew/5/5a/Tt_382.jpg'],
+          seq: 5,
+          tip: 'No Cemitério Powązki, na bifurcação do caminho. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/0/03/Tt_080.jpg', 'https://cdn.staticneo.com/ew/5/50/Tt_081.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Sul Śródmieście',
+          ato: 'Ato 1',
           local: 'Sul Śródmieście',
-          num: '10/17',
+          num: '6/17',
           name: 'Margem do Rio Powiśle',
           warn: false,
+          seq: 6,
           tip: 'No lado noroeste de Sul Śródmieście, do lado de fora da Estação de Viena. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph07.jpg', 'Images/StereoscopicPhotograph007.jpg', 'https://cdn.staticneo.com/ew/a/aa/Tt_131.jpg', 'https://cdn.staticneo.com/ew/c/cb/Tt_132.jpg'],
+          imgs: ['https://cdn.staticneo.com/ew/a/aa/Tt_131.jpg', 'https://cdn.staticneo.com/ew/c/cb/Tt_132.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Mirów',
-          local: 'Mirów',
-          num: '11/17',
-          name: 'Bazar Różycki',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '7/17',
+          name: 'Praça Verde',
           warn: false,
-          tip: 'Cabine no lado sul de Mirów. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph010.jpg', 'Images/StereoscopicPhotograph0010.jpg', 'https://cdn.staticneo.com/ew/3/31/Tt_297.jpg', 'https://cdn.staticneo.com/ew/3/3e/Tt_298.jpg'],
+          seq: 7,
+          tip: 'Cabine em Sul Śródmieście, no lado nordeste do mapa. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/1/12/Tt_119.jpg', 'https://cdn.staticneo.com/ew/3/3e/Tt_120.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Praga',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '8/17',
+          name: 'Casa da Família Szulski',
+          warn: false,
+          seq: 8,
+          tip: 'Cabine em Sul Śródmieście, a leste da delegacia. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/5/56/Tt_145.jpg', 'https://cdn.staticneo.com/ew/5/51/Tt_146.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '9/17',
+          name: 'Igreja Luterana da Santíssima Trindade',
+          warn: false,
+          seq: 9,
+          tip: 'Em Sul Śródmieście, ao sul do Hotel Imperial. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/8/88/Tt_138.jpg', 'https://cdn.staticneo.com/ew/5/5f/Tt_139.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 2',
           local: 'Praga',
-          num: '12/17',
-          name: 'Sifão',
-          warn: false,
-          tip: 'Pelo beco no lado norte de Praga. (cabine com ícone de estrela no mapa)',
-          imgs: ['https://cdn.staticneo.com/ew/c/cf/Tt_436.jpg', 'https://cdn.staticneo.com/ew/8/8a/Tt_437.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki',
-          num: '13/17',
-          name: 'Sinagoga Nożyk',
-          warn: false,
-          tip: 'Perto do centro do Bazar Różycki. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph013.jpg', 'Images/StereoscopicPhotograph0013.jpg', 'https://cdn.staticneo.com/ew/6/6d/Tt_355.jpg', 'https://cdn.staticneo.com/ew/6/64/Tt_356.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Mirów',
-          local: 'Mirów',
-          num: '14/17',
-          name: 'Loja da Família Szulski',
-          warn: false,
-          tip: 'Cabine no lado oeste de Mirów. (cabine com ícone de estrela no mapa)',
-          imgs: ['https://cdn.staticneo.com/ew/3/34/Tt_537.jpg', 'https://cdn.staticneo.com/ew/0/04/Tt_538.jpg'],
-        },
-        {
-          cat: 'fotos',
-          ato: 'Praga',
-          local: 'Praga',
-          num: '15/17',
+          num: '10/17',
           name: 'Goscinny Dwor Bazar',
           warn: false,
+          seq: 10,
           tip: 'No lado sul de Praga, em frente ao hospital. (cabine com ícone de estrela no mapa)',
           imgs: ['https://cdn.staticneo.com/ew/f/f3/Tt_440.jpg', 'https://cdn.staticneo.com/ew/4/40/Tt_441.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Bazar Różycki',
-          local: 'Bazar Różycki',
-          num: '16/17',
-          name: 'Hospital de Praga',
+          ato: 'Ato 2',
+          local: 'Praga',
+          num: '11/17',
+          name: 'Sifão',
           warn: false,
-          tip: 'Cabine no Bazar Różycki, no lado norte do mapa. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph014.jpg', 'Images/StereoscopicPhotograph0014.jpg', 'https://cdn.staticneo.com/ew/8/8e/Tt_357.jpg', 'https://cdn.staticneo.com/ew/c/cd/Tt_358.jpg'],
+          seq: 11,
+          tip: 'Pelo beco no lado norte de Praga. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/c/cf/Tt_436.jpg', 'https://cdn.staticneo.com/ew/8/8a/Tt_437.jpg'],
         },
         {
           cat: 'fotos',
-          ato: 'Mirów',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '12/17',
+          name: 'Sinagoga Nożyk',
+          warn: false,
+          seq: 12,
+          tip: 'Perto do centro do Bazar Różycki. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/6/6d/Tt_355.jpg', 'https://cdn.staticneo.com/ew/6/64/Tt_356.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '13/17',
+          name: 'Porto Praga',
+          warn: false,
+          seq: 13,
+          tip: 'Cabine no lado sul do Bazar Różycki. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/4/40/Tt_381.jpg', 'https://cdn.staticneo.com/ew/5/5a/Tt_382.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '14/17',
+          name: 'Hospital de Praga',
+          warn: false,
+          seq: 14,
+          tip: 'Cabine no Bazar Różycki, no lado norte do mapa. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/8/8e/Tt_357.jpg', 'https://cdn.staticneo.com/ew/c/cd/Tt_358.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 2',
+          local: 'Mirów',
+          num: '15/17',
+          name: 'Bazar Różycki',
+          warn: false,
+          seq: 15,
+          tip: 'Cabine no lado sul de Mirów. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/3/31/Tt_297.jpg', 'https://cdn.staticneo.com/ew/3/3e/Tt_298.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 2',
+          local: 'Mirów',
+          num: '16/17',
+          name: 'Loja da Família Szulski',
+          warn: false,
+          seq: 16,
+          tip: 'Cabine no lado oeste de Mirów. (cabine com ícone de estrela no mapa)',
+          imgs: ['https://cdn.staticneo.com/ew/3/34/Tt_537.jpg', 'https://cdn.staticneo.com/ew/0/04/Tt_538.jpg'],
+        },
+        {
+          cat: 'fotos',
+          ato: 'Ato 2',
           local: 'Mirów',
           num: '17/17',
           name: 'Igreja Ortodoxa de Santa Maria Madalena',
           warn: false,
+          seq: 17,
           tip: 'Cabine no lado nordeste de Mirów. (cabine com ícone de estrela no mapa)',
-          imgs: ['Images/StereoscopicPhotograph011.jpg', 'Images/StereoscopicPhotograph0011.jpg', 'https://cdn.staticneo.com/ew/8/89/Tt_328.jpg', 'https://cdn.staticneo.com/ew/4/41/Tt_329.jpg'],
+          imgs: ['https://cdn.staticneo.com/ew/8/89/Tt_328.jpg', 'https://cdn.staticneo.com/ew/4/41/Tt_329.jpg'],
         },
-        // ── REVISTAS DE MODA (10) — nº = ordem do menu ──
+        // ── CONJUNTOS DE ROUPA / REVISTAS DE MODA (10) ──
         {
           cat: 'revistas',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście',
-          num: '1/10',
-          name: 'Um Sonho dentro de um Sonho — The Fashion Review (setembro de 1905)',
-          warn: false,
-          tip: 'Em Norte Śródmieście (a fonte não detalha o ponto exato).',
-          imgs: ['Images/Adreamwithinadream01.jpg', 'Images/Adreamwithadream02.png', 'Images/Adreamwithadream03.png'],
-        },
-        {
-          cat: 'revistas',
-          ato: 'Norte Śródmieście',
-          local: 'Norte Śródmieście',
-          num: '2/10',
-          name: 'Miragens — La Mode Parisienne (1º trimestre de 1904)',
-          warn: false,
-          tip: 'No lado sul de Norte Śródmieście. O autor da fonte acredita que é preciso achar todas as pistas de \'Mirage\' para a revista aparecer (não confirmado).',
-          imgs: ['https://cdn.staticneo.com/ew/e/ef/Tt_543.jpg', 'https://cdn.staticneo.com/ew/1/18/Tt_544.jpg'],
-        },
-        {
-          cat: 'revistas',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście',
-          num: '3/10',
-          name: 'Aprisionada — The Fashion Review (fevereiro de 1905)',
-          warn: false,
-          tip: 'No lado leste de Sul Śródmieście.',
-          imgs: ['Images/Trapped01.jpg', 'Images/Trapped02.png', 'Images/Trapped03.png', 'https://cdn.staticneo.com/ew/4/48/Tt_148.jpg', 'https://cdn.staticneo.com/ew/1/1b/Tt_149.jpg'],
-        },
-        {
-          cat: 'revistas',
-          ato: 'Sul Śródmieście',
-          local: 'Sul Śródmieście',
-          num: '4/10',
-          name: 'Um Tremor no Coração — La Mode Parisienne (abril de 1904)',
-          warn: false,
-          tip: 'No lado sudoeste de Sul Śródmieście.',
-          imgs: ['https://cdn.staticneo.com/ew/f/f1/Tt_545.jpg', 'https://cdn.staticneo.com/ew/c/c7/Tt_546.jpg'],
-        },
-        {
-          cat: 'revistas',
-          ato: 'Cemitério Powązki',
+          ato: 'Ato 1',
           local: 'Cemitério Powązki',
-          num: '5/10',
+          num: '1/10',
           name: 'Off-White — The Gentleman (edição de maio)',
           warn: false,
-          tip: 'No Cemitério Powązki, bem do lado de fora da casa onde Rasputin mora.',
-          imgs: ['Images/Offwhite01.jpg', 'Images/Offwhite02.png', 'Images/Offwhite03.png', 'https://cdn.staticneo.com/ew/c/c8/Tt_108.jpg', 'https://cdn.staticneo.com/ew/9/9e/Tt_109.jpg'],
+          seq: 1,
+          tip: 'Observe 3 itens em Powązki: Batom, Bilhete Perdido e Lírio. Depois, a revista \'The Gentleman\' (edição de maio) aparece bem ao lado do apartamento dos Nadarzyński.',
+          imgs: ['https://cdn.staticneo.com/ew/c/c8/Tt_108.jpg', 'https://cdn.staticneo.com/ew/9/9e/Tt_109.jpg'],
         },
         {
           cat: 'revistas',
-          ato: 'Powiśle',
+          ato: 'Ato 1',
           local: 'Powiśle',
-          num: '6/10',
+          num: '2/10',
           name: 'Contra a Corrente — The Gentleman (edição de março)',
           warn: false,
-          tip: 'Perto do centro de Powiśle.',
-          imgs: ['Images/Againstthecurrent01.jpg', 'Images/Againstthecurrent02.png', 'Images/Againstthecurrent03.png', 'https://cdn.staticneo.com/ew/b/be/Tt_222.jpg', 'https://cdn.staticneo.com/ew/9/91/Tt_223.jpg'],
+          seq: 2,
+          tip: 'Observe Fotografia, Broche e Recibo. A revista \'The Gentleman\' (edição de março) aparece em cima de um barril, perto de onde você pegou o esboço da Casa de Lixo, no centro de Powiśle.',
+          imgs: ['https://cdn.staticneo.com/ew/b/be/Tt_222.jpg', 'https://cdn.staticneo.com/ew/9/91/Tt_223.jpg'],
         },
         {
           cat: 'revistas',
-          ato: 'Mirów',
-          local: 'Mirów',
-          num: '7/10',
-          name: 'Não é Tão Difícil, é? — The Fashion Review (julho de 1904)',
+          ato: 'Ato 1',
+          local: 'Norte Śródmieście',
+          num: '3/10',
+          name: 'Um Sonho dentro de um Sonho — The Fashion Review (setembro de 1905)',
           warn: false,
-          tip: 'No lado nordeste de Mirów.',
-          imgs: ['https://cdn.staticneo.com/ew/e/ed/Tt_535.jpg', 'https://cdn.staticneo.com/ew/a/a9/Tt_536.jpg'],
+          seq: 3,
+          tip: 'Observe Tubo Vazio, Manual de Geometria e Cartão-Postal de Łódź. A revista \'The Fashion Review\' (setembro de 1905) aparece no canto superior direito do mapa, onde alguns homens trabalham na calçada — é preciso derrotá-los para pegá-la.',
         },
         {
           cat: 'revistas',
-          ato: 'Perto do ponto de bonde',
-          local: 'Perto do ponto de bonde',
-          num: '8/10',
-          name: 'A Nobreza de Różyc — La Mode Parisienne (4º trimestre de 1905)',
+          ato: 'Ato 1',
+          local: 'Sul Śródmieście',
+          num: '4/10',
+          name: 'Aprisionada — The Fashion Review (fevereiro de 1905)',
           warn: false,
-          tip: 'Diretamente ao norte do ponto de bonde (a fonte não diz o distrito).',
-          imgs: ['https://cdn.staticneo.com/ew/6/6e/Tt_555.jpg', 'https://cdn.staticneo.com/ew/d/d7/Tt_556.jpg'],
+          seq: 4,
+          tip: 'Observe Pedaço de Linha, Pedaço de Tecido Queimado e Chicote de Caça. A revista \'The Fashion Review\' (fevereiro de 1905) aparece em frente à delegacia, no lado leste de Sul Śródmieście.',
+          imgs: ['https://cdn.staticneo.com/ew/4/48/Tt_148.jpg', 'https://cdn.staticneo.com/ew/1/1b/Tt_149.jpg'],
         },
         {
           cat: 'revistas',
-          ato: 'Porto Praga',
+          ato: 'Ato 2',
           local: 'Porto Praga',
-          num: '9/10',
+          num: '5/10',
           name: 'Pequenas Grandes Viagens — The Gentleman (edição de julho)',
           warn: false,
-          tip: 'Perto do centro de Porto Praga.',
+          seq: 5,
+          tip: 'Observe Especiarias Indianas, Pote de Conchas e Tapete Oriental. A revista \'The Gentleman\' (edição de julho) aparece perto do fim da ferrovia, no centro de Porto Praga.',
           imgs: ['https://cdn.staticneo.com/ew/2/2b/Tt_551.jpg', 'https://cdn.staticneo.com/ew/0/0a/Tt_552.jpg'],
         },
         {
           cat: 'revistas',
-          ato: 'Perto do ponto de bonde',
-          local: 'Perto do ponto de bonde',
-          num: '10/10',
+          ato: 'Ato 2',
+          local: 'Norte Śródmieście',
+          num: '6/10',
+          name: 'Miragens — La Mode Parisienne (1º trimestre de 1904)',
+          warn: false,
+          seq: 6,
+          tip: 'Observe Botão Perdido, Lenço de Bolso de Seda e Folheto de Propaganda. A revista \'La Mode Parisienne\' (1º trimestre de 1904) aparece num beco perto do monumento da Praça Verde, no lado sul de Norte Śródmieście.',
+          imgs: ['https://cdn.staticneo.com/ew/e/ef/Tt_543.jpg', 'https://cdn.staticneo.com/ew/1/18/Tt_544.jpg'],
+        },
+        {
+          cat: 'revistas',
+          ato: 'Ato 2',
+          local: 'Sul Śródmieście',
+          num: '7/10',
+          name: 'Um Tremor no Coração — La Mode Parisienne (abril de 1904)',
+          warn: false,
+          seq: 7,
+          tip: 'Observe Flores, Lenço de Pescoço e Pomada. A revista \'La Mode Parisienne\' (abril de 1904) aparece perto do Hotel Imperial, no lado sudoeste de Sul Śródmieście.',
+          imgs: ['https://cdn.staticneo.com/ew/f/f1/Tt_545.jpg', 'https://cdn.staticneo.com/ew/c/c7/Tt_546.jpg'],
+        },
+        {
+          cat: 'revistas',
+          ato: 'Ato 2',
+          local: 'Praga',
+          num: '8/10',
           name: 'A Opulência do Negro — The Fashion Review (primavera de 1904)',
           warn: false,
-          tip: 'A oeste do ponto de bonde (a fonte não diz o distrito).',
+          seq: 8,
+          tip: 'Observe \'Os Versos de Ouro\', de Pitágoras, Carvão de Desenho e Mapa dos Alpes Bávaros. A revista \'The Fashion Review\' (primavera de 1904) aparece no centro de Praga, a oeste do ponto de bonde.',
           imgs: ['https://cdn.staticneo.com/ew/0/05/Tt_559.jpg', 'https://cdn.staticneo.com/ew/3/33/Tt_560.jpg'],
+        },
+        {
+          cat: 'revistas',
+          ato: 'Ato 2',
+          local: 'Bazar Różycki',
+          num: '9/10',
+          name: 'A Nobreza de Różyc — La Mode Parisienne (4º trimestre de 1905)',
+          warn: false,
+          seq: 9,
+          tip: 'Observe Livro Rasgado, Boneca de Pano e Barra de Chocolate ao Leite. A revista \'La Mode Parisienne\' (4º trimestre de 1905) aparece à direita do bar Berk Rotblitz, ao norte do ponto de bonde.',
+          imgs: ['https://cdn.staticneo.com/ew/6/6e/Tt_555.jpg', 'https://cdn.staticneo.com/ew/d/d7/Tt_556.jpg'],
+        },
+        {
+          cat: 'revistas',
+          ato: 'Ato 2',
+          local: 'Mirów',
+          num: '10/10',
+          name: 'Não é Tão Difícil, é? — The Fashion Review (julho de 1904)',
+          warn: false,
+          seq: 10,
+          tip: 'Observe Óleos Essenciais, Cachecol e Jaqueta Remendada. A revista \'The Fashion Review\' (julho de 1904) aparece ao lado da loja da família Szulski, no lado nordeste de Mirów.',
+          imgs: ['https://cdn.staticneo.com/ew/e/ed/Tt_535.jpg', 'https://cdn.staticneo.com/ew/a/a9/Tt_536.jpg'],
         },
         // ── CARTAZES DE PROCURADO (3) — só no Ato 3 ──
         {
           cat: 'cartazes',
-          ato: 'Ato 3 — Cartazes de Procurado',
-          local: 'Início do Ato 3 — fora do apartamento de Faldjey',
+          ato: 'Ato 3',
+          local: 'Início do Ato 3 — saída da clínica',
           num: '1/3',
           name: 'Primeiro Cartaz de Procurado',
           warn: false,
-          tip: 'Logo do lado de fora do apartamento de Faldjey. Dá para pegar já no começo do Ato 3.',
+          seq: 1,
+          tip: 'Ao sair da clínica, no início do Ato III: logo do lado de fora do apartamento de Faldjey.',
           imgs: ['https://cdn.staticneo.com/ew/5/5c/Tt_573.jpg'],
         },
         {
           cat: 'cartazes',
-          ato: 'Ato 3 — Cartazes de Procurado',
+          ato: 'Ato 3',
           local: 'Powiśle — perto do poste de luz',
           num: '2/3',
           name: 'Segundo Cartaz de Procurado',
           warn: false,
+          seq: 2,
           tip: 'Perto do poste de luz ao lado da área onde Rasputin deu a festa, em Powiśle.',
           imgs: ['https://cdn.staticneo.com/ew/0/09/Tt_561.jpg'],
         },
         {
           cat: 'cartazes',
-          ato: 'Ato 3 — Cartazes de Procurado',
+          ato: 'Ato 3',
           local: 'Norte Śródmieście — norte da casa de Wiktor',
           num: '3/3',
           name: 'Terceiro Cartaz de Procurado',
           warn: false,
+          seq: 3,
           tip: 'Durante a missão final \'Perto da Macieira\' (Close to the Apple Tree), procure perto da esquina ao norte da casa de Wiktor.',
           imgs: ['https://cdn.staticneo.com/ew/9/96/Tt_570.jpg'],
         },
@@ -5319,18 +5224,18 @@
       let coletFilter = 'all';
 
       const COLET_CAT_COLORS = {
-        esbocos: { c: '#c9922a', label: '✏️ Esboço' },
-        gramofone: { c: '#9b1c2e', label: '🎵 Gramofone' },
-        fotos: { c: '#7a4580', label: '📸 Foto Estereoscópica' },
-        revistas: { c: '#2a7a6a', label: '👔 Revista de Moda' },
-        cartazes: { c: '#8b7355', label: '📌 Cartaz de Procurado' },
-        escolhas: { c: '#9b1c2e', label: '⚖️ Escolha Crítica' },
+        esbocos: { c: '#c9922a', label: '<img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/lorc/quill-ink.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Esboço' },
+        gramofone: { c: '#9b1c2e', label: '<img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/musical-notes.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Gramofone' },
+        fotos: { c: '#7a4580', label: '<img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/photo-camera.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Foto Estereoscópica' },
+        revistas: { c: '#2a7a6a', label: '<img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/newspaper.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Revista de Moda' },
+        cartazes: { c: '#8b7355', label: '<img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/wanted-reward.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Cartaz de Procurado' },
+        escolhas: { c: '#9b1c2e', label: '<img class="ico" src="https://cdn.jsdelivr.net/gh/game-icons/icons@82d948812bfe3f269ef8f731dcdb07b08160edc4/delapouite/direction-signs.svg" alt="" loading="lazy" referrerpolicy="no-referrer">Escolha Crítica' },
       };
 
       const COLET_LABELS = {
         all: 'Todos os Colecionáveis e Escolhas',
-        esbocos: 'Esboços — 55 total · 27 vêm automaticamente dos Segredos Urbanos · 3 perdíveis',
-        gramofone: 'Gravações de Gramofone — 8 total · 3 com acesso restrito',
+        esbocos: 'Esboços — 55 total · 27 vêm automaticamente dos Segredos Urbanos · 6 com risco de perda',
+        gramofone: 'Gravações de Gramofone — 8 total · 4 com janela única',
         fotos: 'Fotos Estereoscópicas — 17 total · todas acessíveis',
         revistas: 'Revistas de Moda — 10 total',
         cartazes: 'Cartazes de Procurado — 3 total (Ato 3 apenas)',
@@ -5353,10 +5258,14 @@
           if (!byAto[gk]) byAto[gk] = [];
           byAto[gk].push(item);
         });
-        if (byAto[PERD_GRUPO]) byAto[PERD_GRUPO].sort((x, y) => (x.ord || 99) - (y.ord || 99));
+        const CAT_RANK = { esbocos: 0, gramofone: 1, fotos: 2, revistas: 3, cartazes: 4, escolhas: 5 };
+        Object.keys(byAto).forEach((gk) => {
+          if (gk === PERD_GRUPO) byAto[gk].sort((x, y) => (x.ord || 99) - (y.ord || 99));
+          else byAto[gk].sort((x, y) => (coletFilter === 'all' ? (CAT_RANK[x.cat] - CAT_RANK[y.cat]) : 0) || (x.seq || 999) - (y.seq || 999));
+        });
 
         Object.keys(byAto)
-          .sort((x, y) => (x === PERD_GRUPO ? -1 : y === PERD_GRUPO ? 1 : 0))
+          .sort((x, y) => (x === PERD_GRUPO ? -1 : y === PERD_GRUPO ? 1 : x.localeCompare(y)))
           .forEach((ato) => {
             // Separador de ato
             const atoDiv = document.createElement('div');
